@@ -1,0 +1,6 @@
+{
+  "name": "Form — AI Idea Development Studio",
+  "description": "An intelligent studio for examining what matters, refining what could work, and developing your ideas into reality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

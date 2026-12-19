@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="100%" height="100%">
+  <rect width="600" height="500" fill="#e9ebe5"/>
+  <!-- Modular Grid Modules -->
+  <g fill="#fbfbfa" stroke="#d5d8cf" stroke-width="1.2">
+    <rect x="50" y="50" width="220" height="170" rx="4"/>
+    <rect x="300" y="50" width="250" height="110" rx="4"/>
+    <rect x="300" y="190" width="250" height="250" rx="4"/>
+    <rect x="50" y="250" width="220" height="190" rx="4"/>
+  </g>
+  <!-- Card Accents -->
+  <circle cx="100" cy="100" r="22" fill="#d9fa75" opacity="0.8"/>
+  <rect x="140" y="90" width="100" height="6" fill="#171817" rx="3"/>
+  <rect x="140" y="105" width="70" height="4" fill="#858980" rx="2"/>
+
+  <line x1="330" y1="90" x2="510" y2="90" stroke="#171817" stroke-width="1.5"/>
+  <line x1="330" y1="110" x2="470" y2="110" stroke="#858980" stroke-width="1"/>
+
+  <!-- Portal Curves inside lower card -->
+  <circle cx="425" cy="315" r="70" fill="none" stroke="#899e4a" stroke-width="1.5"/>
+  <circle cx="425" cy="315" r="40" fill="none" stroke="#171817" stroke-width="1" stroke-dasharray="3 4"/>
+  <circle cx="425" cy="315" r="6" fill="#171817"/>
+</svg>

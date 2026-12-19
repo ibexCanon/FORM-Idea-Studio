@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <radialGradient id="orbit-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d9fa75" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="#d9fa75" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#eceee8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171817" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#899e4a" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#171817" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="#eceee8"/>
+  <circle cx="400" cy="300" r="260" fill="url(#orbit-glow)"/>
+
+  <!-- Background Coordinate Crosshairs & Dots -->
+  <g stroke="#d5d8cf" stroke-width="0.8">
+    <line x1="100" y1="300" x2="700" y2="300" stroke-dasharray="3 6"/>
+    <line x1="400" y1="80" x2="400" y2="520" stroke-dasharray="3 6"/>
+    <circle cx="200" cy="300" r="2" fill="#858980" stroke="none"/>
+    <circle cx="400" cy="300" r="3" fill="#171817" stroke="none"/>
+    <circle cx="600" cy="300" r="2" fill="#858980" stroke="none"/>
+    <circle cx="400" cy="150" r="2" fill="#858980" stroke="none"/>
+    <circle cx="400" cy="450" r="2" fill="#858980" stroke="none"/>
+  </g>
+
+  <!-- Concentric Orbital Rings -->
+  <circle cx="400" cy="300" r="80" fill="none" stroke="#171817" stroke-width="1.2" stroke-opacity="0.6"/>
+  <ellipse cx="400" cy="300" rx="200" ry="90" fill="none" stroke="url(#ring-grad)" stroke-width="1.5" transform="rotate(-25 400 300)"/>
+  <ellipse cx="400" cy="300" rx="230" ry="110" fill="none" stroke="#171817" stroke-width="1" stroke-opacity="0.4" transform="rotate(35 400 300)"/>
+  <ellipse cx="400" cy="300" rx="160" ry="160" fill="none" stroke="#899e4a" stroke-width="1.2" stroke-dasharray="4 8"/>
+
+  <!-- Orbital Nodes & Satellites -->
+  <circle cx="280" cy="240" r="5" fill="#171817"/>
+  <circle cx="280" cy="240" r="10" fill="none" stroke="#171817" stroke-width="0.8"/>
+
+  <circle cx="530" cy="350" r="6" fill="#899e4a"/>
+  <circle cx="530" cy="350" r="14" fill="none" stroke="#899e4a" stroke-width="1"/>
+
+  <circle cx="400" cy="140" r="4" fill="#171817"/>
+  <circle cx="480" cy="200" r="3" fill="#858980"/>
+  <circle cx="320" cy="390" r="4" fill="#171817"/>
+
+  <!-- Tangent Vectors -->
+  <line x1="280" y1="240" x2="340" y2="200" stroke="#171817" stroke-width="1"/>
+  <circle cx="340" cy="200" r="2" fill="#171817"/>
+
+  <line x1="530" y1="350" x2="590" y2="390" stroke="#899e4a" stroke-width="1"/>
+  <circle cx="590" cy="390" r="2" fill="#899e4a"/>
+
+  <!-- Technical Marks -->
+  <text x="50" y="70" font-family="'DM Mono', monospace" font-size="11" fill="#777b70" letter-spacing="0.1em">FIG. 01 — SYSTEM TRAJECTORY</text>
+  <text x="750" y="550" text-anchor="end" font-family="'DM Mono', monospace" font-size="10" fill="#858980" letter-spacing="0.1em">COORD: 36°12'N / 115°08'W</text>
+</svg>

@@ -1,0 +1,704 @@
+{
+  "users": [
+    {
+      "id": "user_demo_001",
+      "email": "demo@form.studio",
+      "name": "Alex Chen",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "passwordHash": "b17dbaf77bbbe9b317243144362c46aa5812bcc59f45450a017319de3eb8b140adef542d39ed2f141df819d5d4b0e8239176310a29017a7ca590728a95e05a03",
+      "salt": "15b495f48f124ec81b5cf3dc591679a5",
+      "preferences": {
+        "theme": "light",
+        "compactView": false
+      }
+    },
+    {
+      "id": "usr_7aefeb1023b7bd80",
+      "email": "test_user_1793236106324@example.com",
+      "name": "Test User 1",
+      "createdAt": "2026-10-29T01:08:26.331Z",
+      "passwordHash": "0f974aec6f81c55dacd0d22ee6eff7d639c358d304689e07df4ffc006b1146a31685e50e75235d47b85a9f3337318547a995be1a3ebe616d24ee3f0f9ea4e898",
+      "salt": "8e2e00e49f53899cf5be6c36caf63204",
+      "preferences": {
+        "theme": "light",
+        "compactView": false
+      }
+    },
+    {
+      "id": "usr_c322b5635a200207",
+      "email": "safe_user_1793236106337@example.com",
+      "name": "Safe User",
+      "createdAt": "2026-10-29T01:08:26.346Z",
+      "passwordHash": "351a3211da7526305857ad12206f2472cb34e4244ba10234121dbbe2e14f581099fde4fe20c8ccf3d90272a9a3604367b49592efd0e9af8421a29957c4831f7a",
+      "salt": "2368ca6d55532aa1a370472c0e773bf5",
+      "preferences": {
+        "theme": "light",
+        "compactView": false
+      }
+    },
+    {
+      "id": "usr_bafd966e7997a7f8",
+      "email": "elena@test.studio",
+      "name": "Elena Rostova",
+      "createdAt": "2026-10-29T01:09:50.831Z",
+      "passwordHash": "a144b243a3cf0109547185a8374313ccaaa0fb7814da07065fbf668e53fe89bca1191fc859a4d42f3fe3f087bf017d57fbb719a4a728e6d95cc5b5868656971b",
+      "salt": "ca8e5752da668c166cf4fabb26efad36",
+      "preferences": {
+        "theme": "light",
+        "compactView": false
+      }
+    },
+    {
+      "id": "usr_a5d3d31ced698124",
+      "email": "test_user_1793236339912@example.com",
+      "name": "Test User 1",
+      "createdAt": "2026-10-29T01:12:19.920Z",
+      "passwordHash": "d6f7634a41fc0d5cdb9b2c34da95f30990d31fa7b3512a1040a087d0cb674bf73fe33da8fe1e3bf5a6f7ce1bc4dfa4a522cd0469cdce2f841a23b3d3f3bb7297",
+      "salt": "55f000ee3fecce73b35b8e217879a995",
+      "preferences": {
+        "theme": "light",
+        "compactView": false
+      }
+    },
+    {
+      "id": "usr_3dc693875bce9c03",
+      "email": "safe_user_1793236339926@example.com",
+      "name": "Safe User",
+      "createdAt": "2026-10-29T01:12:19.932Z",
+      "passwordHash": "01f4648d7e677bbb6bb244861f8a5a1c0ef868cfcebe2508d3d11ce9441b124d6eb726a4c4187cd60c3d8dac742fdea37dc840cc7fe5b9a5242f54cd61709620",
+      "salt": "bf28df79e7b597b0456979d321d4a5e9",
+      "preferences": {
+        "theme": "light",
+        "compactView": false
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "token": "e2892cd42faee34b7ccc5793b9ec3e8378fb9a1c2b204df65af0a150e2952f1a",
+      "userId": "user_demo_001",
+      "createdAt": "2026-10-28T21:30:01.879Z",
+      "expiresAt": "2026-11-27T21:30:01.879Z"
+    },
+    {
+      "token": "742ec48c6a73168594ffc737d44bd207359ad2a72556cf74d8fe3fe8d04efb21",
+      "userId": "user_demo_001",
+      "createdAt": "2026-10-28T21:30:22.673Z",
+      "expiresAt": "2026-11-27T21:30:22.673Z"
+    },
+    {
+      "token": "b8396bcb3111abe99c90bfd9aa0cd81f196bcc21f34d061d3d8b8e099c3fc8a3",
+      "userId": "user_demo_001",
+      "createdAt": "2026-10-28T21:30:35.774Z",
+      "expiresAt": "2026-11-27T21:30:35.774Z"
+    },
+    {
+      "token": "2ba2ed655dfa17b06eaae50b708ba19329472ba1a71107786acbc2dd95a33fb2",
+      "userId": "user_demo_001",
+      "createdAt": "2026-10-28T21:32:15.451Z",
+      "expiresAt": "2026-11-27T21:32:15.451Z"
+    },
+    {
+      "token": "b0ef7b9c150a4346983fb230085ea6ebddba4d2fb46265b43fa8d4320ff335bc",
+      "userId": "user_demo_001",
+      "createdAt": "2026-10-28T21:32:42.801Z",
+      "expiresAt": "2026-11-27T21:32:42.801Z"
+    },
+    {
+      "token": "439b4aca29dbc858cae4e0d3dd169ff51ff4f0adfef73405506d6f5793870207",
+      "userId": "user_demo_001",
+      "createdAt": "2026-10-28T21:32:58.817Z",
+      "expiresAt": "2026-11-27T21:32:58.817Z"
+    },
+    {
+      "token": "34cf7148b3e81679bbd26fa7bc249069bde116a4068c56ccfcaa394f0a2b42aa",
+      "userId": "user_demo_001",
+      "createdAt": "2026-10-28T21:33:20.948Z",
+      "expiresAt": "2026-11-27T21:33:20.948Z"
+    },
+    {
+      "token": "eae8e74d148ef3705541d7585bd3d5f24250f58c313c10c9455627179a866b88",
+      "userId": "user_demo_001",
+      "createdAt": "2026-10-28T23:20:00.754Z",
+      "expiresAt": "2026-11-27T23:20:00.754Z"
+    },
+    {
+      "token": "f064b2d7307fe4a0a3d30bcbcf26d2bc8994ec0a60ee95ec1ad231c0ee4f75c8",
+      "userId": "usr_bafd966e7997a7f8",
+      "createdAt": "2026-10-29T01:09:50.832Z",
+      "expiresAt": "2026-11-28T01:09:50.832Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_solaris_01",
+      "ownerId": "user_demo_001",
+      "title": "Solaris Community Tool & Workshop Exchange",
+      "description": "A neighborhood-owned lending library for power tools, gardening gear, and maker equipment with volunteer-guided maintenance workshops.",
+      "originalIntention": "Provide our dense neighborhood with access to heavy tools and workspace without everyone needing to buy, store, and discard separate single-use items.",
+      "currentConcept": "Cooperative membership hub housed in the community center basement. Tiered access: free basic hand tools, low-fee reservation for power tools with safety sign-off.",
+      "currentStage": "examine",
+      "projectType": "community",
+      "status": "active",
+      "targetAudience": "Urban apartment renters, hobbyists, and homeowners within a 15-minute walking radius.",
+      "successDefinition": "35+ weekly tool loans and at least 2 volunteer-led repair clinics per month with zero tool damage or loss disputes.",
+      "unresolvedQuestion": "What single point of failure or friction could cause this to stall?",
+      "nextRecommendedAction": "Log this risk into the Assumptions register with an explicit verification method.",
+      "createdAt": "2026-10-21T14:00:00.000Z",
+      "updatedAt": "2026-10-28T21:32:19.679Z"
+    },
+    {
+      "id": "proj_11ab43cf762e6724",
+      "ownerId": "usr_7aefeb1023b7bd80",
+      "title": "Project 1",
+      "description": "Desc 1",
+      "originalIntention": "Desc 1",
+      "currentConcept": "Desc 1",
+      "currentStage": "discover",
+      "projectType": "general",
+      "status": "active",
+      "targetAudience": "",
+      "successDefinition": "",
+      "unresolvedQuestion": "What is the core problem and who does this serve?",
+      "nextRecommendedAction": "Articulate the primary intention and what success means to you.",
+      "createdAt": "2026-10-29T01:08:26.332Z",
+      "updatedAt": "2026-10-29T01:08:26.332Z"
+    },
+    {
+      "id": "proj_e278c78cc6bba659",
+      "ownerId": "usr_7aefeb1023b7bd80",
+      "title": "Project 2",
+      "description": "Desc 2",
+      "originalIntention": "Desc 2",
+      "currentConcept": "Desc 2",
+      "currentStage": "discover",
+      "projectType": "general",
+      "status": "active",
+      "targetAudience": "",
+      "successDefinition": "",
+      "unresolvedQuestion": "What is the core problem and who does this serve?",
+      "nextRecommendedAction": "Articulate the primary intention and what success means to you.",
+      "createdAt": "2026-10-29T01:08:26.333Z",
+      "updatedAt": "2026-10-29T01:08:26.333Z"
+    },
+    {
+      "id": "proj_5903b1fdb5d918c2",
+      "ownerId": "usr_bafd966e7997a7f8",
+      "title": "Micro-Forestry Urban Collective",
+      "description": "A volunteer initiative to plant high-density native pocket forests in unused municipal lots to reduce urban heat islands.",
+      "originalIntention": "A volunteer initiative to plant high-density native pocket forests in unused municipal lots to reduce urban heat islands.",
+      "currentConcept": "A volunteer initiative to plant high-density native pocket forests in unused municipal lots to reduce urban heat islands.",
+      "currentStage": "discover",
+      "projectType": "general",
+      "status": "active",
+      "targetAudience": "",
+      "successDefinition": "",
+      "unresolvedQuestion": "Who is the single most important person or group this is meant to help first?",
+      "nextRecommendedAction": "Define the target beneficiary in precise terms.",
+      "createdAt": "2026-10-29T01:10:31.900Z",
+      "updatedAt": "2026-10-29T01:10:50.406Z"
+    },
+    {
+      "id": "proj_07d2735932bef945",
+      "ownerId": "usr_a5d3d31ced698124",
+      "title": "Project 1",
+      "description": "Desc 1",
+      "originalIntention": "Desc 1",
+      "currentConcept": "Desc 1",
+      "currentStage": "discover",
+      "projectType": "general",
+      "status": "active",
+      "targetAudience": "",
+      "successDefinition": "",
+      "unresolvedQuestion": "What is the core problem and who does this serve?",
+      "nextRecommendedAction": "Articulate the primary intention and what success means to you.",
+      "createdAt": "2026-10-29T01:12:19.921Z",
+      "updatedAt": "2026-10-29T01:12:19.921Z"
+    },
+    {
+      "id": "proj_a29ba30efbaa69a9",
+      "ownerId": "usr_a5d3d31ced698124",
+      "title": "Project 2",
+      "description": "Desc 2",
+      "originalIntention": "Desc 2",
+      "currentConcept": "Desc 2",
+      "currentStage": "discover",
+      "projectType": "general",
+      "status": "active",
+      "targetAudience": "",
+      "successDefinition": "",
+      "unresolvedQuestion": "What is the core problem and who does this serve?",
+      "nextRecommendedAction": "Articulate the primary intention and what success means to you.",
+      "createdAt": "2026-10-29T01:12:19.922Z",
+      "updatedAt": "2026-10-29T01:12:19.922Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg_01",
+      "projectId": "proj_solaris_01",
+      "role": "user",
+      "content": "I want to build a tool sharing library in our neighborhood so people do not have to buy weed-whackers and tile saws they only use once.",
+      "stage": "discover",
+      "createdAt": "2026-10-21T14:02:00.000Z"
+    },
+    {
+      "id": "msg_02",
+      "projectId": "proj_solaris_01",
+      "role": "assistant",
+      "content": "That addresses a very real inefficiency in urban neighborhoods where storage is scarce and consumer waste is high.\n\nTo understand your underlying intention: is your primary goal to reduce household expense for neighbors, cultivate community connection and DIY skills, or minimize environmental waste?",
+      "stage": "discover",
+      "createdAt": "2026-10-21T14:03:00.000Z",
+      "metadata": {
+        "understanding": "Neighborhood tool-sharing library to reduce individual purchases of infrequently used tools.",
+        "highlights": "Direct response to urban density and storage constraints.",
+        "criticalQuestions": [
+          "What is the driving motivation: cost reduction, skill-sharing community, or ecological waste reduction?"
+        ],
+        "recommendedAction": "Clarify the core motivation to determine appropriate governance and pricing model."
+      }
+    },
+    {
+      "id": "msg_03",
+      "projectId": "proj_solaris_01",
+      "role": "user",
+      "content": "It is really about community skills and resource sharing. When people borrow tools, they also often need to know how to use them safely.",
+      "stage": "clarify",
+      "createdAt": "2026-10-22T09:15:00.000Z"
+    },
+    {
+      "id": "msg_04",
+      "projectId": "proj_solaris_01",
+      "role": "assistant",
+      "content": "That shifts the project from a purely logistical vending depot into a learning workshop. That is a consequential distinction: pairing tools with hands-on orientation dramatically reduces tool abuse and increases community trust.\n\nNow looking at scope: should the physical hub also host workspace tables for people who cannot make dust in their apartments, or strictly handle tool checkouts?",
+      "stage": "clarify",
+      "createdAt": "2026-10-22T09:17:00.000Z",
+      "metadata": {
+        "understanding": "Tool exchange centered on peer skill-building and safe hands-on usage rather than pure rental.",
+        "highlights": "Educational component protects assets and deepens social capital.",
+        "criticalQuestions": [
+          "Should physical workspace tables be included in phase one, or strictly tool lending?"
+        ],
+        "recommendedAction": "Define physical space constraints before committing to heavy stationary equipment."
+      }
+    },
+    {
+      "id": "msg_05",
+      "projectId": "proj_solaris_01",
+      "role": "user",
+      "content": "Let us stick to lending first, with weekend workbench hours only when volunteers are present.",
+      "stage": "examine",
+      "createdAt": "2026-10-24T11:30:00.000Z"
+    },
+    {
+      "id": "msg_06",
+      "projectId": "proj_solaris_01",
+      "role": "assistant",
+      "content": "That keeps phase one overhead manageable. Now let us examine the critical vulnerability:\n\nIf an expensive borrowed tool breaks during normal wear, or worse, if an inexperienced user injures themselves, an ambiguous agreement could paralyze the project.\n\nHave you verified what insurance or municipal liability applies to community space usage?",
+      "stage": "examine",
+      "createdAt": "2026-10-24T11:32:00.000Z",
+      "metadata": {
+        "understanding": "Phased rollout: lending-first with supervised weekend workbench hours.",
+        "highlights": "Clear boundary protects against unmanageable early facility costs.",
+        "criticalQuestions": [
+          "How will liability insurance and replacement of worn tools be handled?"
+        ],
+        "recommendedAction": "Examine liability waiver requirements and replacement fund mechanics.",
+        "proposedDecision": {
+          "statement": "Require a signed liability waiver and a 15-minute tool safety check before high-torque power tools can be borrowed.",
+          "rationale": "Protects both volunteer organizers and borrowers while keeping casual hand tools barrier-free."
+        }
+      }
+    },
+    {
+      "projectId": "proj_solaris_01",
+      "role": "user",
+      "content": "We verified that our municipal insurance covers the space as long as volunteers supervise.",
+      "stage": "examine",
+      "id": "msg_cbf96ea2362a4772",
+      "createdAt": "2026-10-28T21:32:19.200Z"
+    },
+    {
+      "projectId": "proj_solaris_01",
+      "role": "assistant",
+      "content": "Examining this critically:\n\nEven with strong intention, every project relies on unverified assumptions that could derail it if false.\n\nLooking honestly at your current approach: what is the single biggest risk or practical constraint that could cause this project to stall or fail within the first six months?",
+      "stage": "examine",
+      "metadata": {
+        "understanding": "Stress-testing the concept against practical failure modes and hidden bottlenecks.",
+        "highlights": "Surfacing the most consequential vulnerability early.",
+        "criticalQuestions": [
+          "What single point of failure or friction could cause this to stall?"
+        ],
+        "recommendedAction": "Log this risk into the Assumptions register with an explicit verification method.",
+        "proposedMemory": {
+          "category": "risk",
+          "content": "Key vulnerability to monitor: We verified that our municipal insurance covers the space as long as volunteers supervise."
+        }
+      },
+      "id": "msg_91ef2d72201a138e",
+      "createdAt": "2026-10-28T21:32:19.679Z"
+    },
+    {
+      "projectId": "proj_5903b1fdb5d918c2",
+      "role": "assistant",
+      "content": "Welcome to Form. Let us begin by understanding \"Micro-Forestry Urban Collective\" from its foundation.\n\nYou described: \"A volunteer initiative to plant high-density native pocket forests in unused municipal lots to reduce urban heat islands.\"\n\nTo help me understand your underlying intention before we design any structures: What prompted this idea now, and what would meaningful success look like for you?",
+      "stage": "discover",
+      "metadata": {
+        "understanding": "Initial exploration of \"Micro-Forestry Urban Collective\".",
+        "highlights": "Starting at Stage 1 (Discover) with deep inquiry.",
+        "criticalQuestions": [
+          "What prompted this idea now, and what does success mean to you?"
+        ],
+        "recommendedAction": "Explain your personal motivation and the core problem in your own words."
+      },
+      "id": "msg_c242e725850bad90",
+      "createdAt": "2026-10-29T01:10:31.901Z"
+    },
+    {
+      "projectId": "proj_5903b1fdb5d918c2",
+      "role": "user",
+      "content": "Our city endured 3 heatwaves last summer, and elderly residents in concrete-heavy neighborhoods had no tree canopy. Success means creating three 500-sq-ft Miyawaki forests with local neighborhood stewardship within 18 months.",
+      "stage": "discover",
+      "id": "msg_aeb606a957ffc815",
+      "createdAt": "2026-10-29T01:10:49.948Z"
+    },
+    {
+      "projectId": "proj_5903b1fdb5d918c2",
+      "role": "assistant",
+      "content": "I understand that \"Our city endured 3 heatwaves last summer, and elderly residents in concrete-heavy neighborhoods had no tree canopy. Success means creating three 500-sq-ft Miyawaki forests with local neighborhood stewardship within 18 months.\" informs how you see the heart of this project.\n\nTo help preserve your authentic voice and purpose: who is the primary person or group this is intended to serve first, and what is their current alternative?",
+      "stage": "discover",
+      "metadata": {
+        "understanding": "Deepening understanding of the core audience and their current alternatives.",
+        "highlights": "Focusing on the primary beneficiary before expanding scope.",
+        "criticalQuestions": [
+          "Who is the single most important person or group this is meant to help first?"
+        ],
+        "recommendedAction": "Define the target beneficiary in precise terms.",
+        "proposedMemory": {
+          "category": "intent",
+          "content": "Core intention: Our city endured 3 heatwaves last summer, and elderly residents in concrete-heavy neighborhoods had no tree canopy. Succ"
+        }
+      },
+      "id": "msg_de6061fa31f37803",
+      "createdAt": "2026-10-29T01:10:50.405Z"
+    }
+  ],
+  "memories": [
+    {
+      "id": "mem_01",
+      "projectId": "proj_solaris_01",
+      "category": "intent",
+      "content": "Fostering practical neighbor-to-neighbor self-reliance and community skill-sharing.",
+      "source": "user",
+      "isConfirmed": true,
+      "createdAt": "2026-10-21T14:05:00.000Z",
+      "updatedAt": "2026-10-21T14:05:00.000Z"
+    },
+    {
+      "id": "mem_02",
+      "projectId": "proj_solaris_01",
+      "category": "constraint",
+      "content": "Phase 1 space is restricted to 200 sq ft basement room; no high-voltage 220V machinery.",
+      "source": "ai_confirmed",
+      "isConfirmed": true,
+      "createdAt": "2026-10-24T11:35:00.000Z",
+      "updatedAt": "2026-10-24T11:35:00.000Z"
+    },
+    {
+      "id": "mem_03",
+      "projectId": "proj_solaris_01",
+      "category": "priority",
+      "content": "Safety and borrower education take precedence over maximizing rental transaction speed.",
+      "source": "user",
+      "isConfirmed": true,
+      "createdAt": "2026-10-24T11:40:00.000Z",
+      "updatedAt": "2026-10-24T11:40:00.000Z"
+    },
+    {
+      "projectId": "proj_solaris_01",
+      "category": "risk",
+      "content": "Key vulnerability to monitor: We verified that our municipal insurance covers the space as long as volunteers supervise.",
+      "source": "ai_proposed",
+      "isConfirmed": true,
+      "id": "mem_c560ec70fb9c48a8",
+      "createdAt": "2026-10-28T21:32:19.679Z",
+      "updatedAt": "2026-10-28T21:32:45.761Z"
+    },
+    {
+      "projectId": "proj_5903b1fdb5d918c2",
+      "category": "intent",
+      "content": "Core intention: Our city endured 3 heatwaves last summer, and elderly residents in concrete-heavy neighborhoods had no tree canopy. Succ",
+      "source": "ai_proposed",
+      "isConfirmed": true,
+      "id": "mem_ad7200c7ec2714a1",
+      "createdAt": "2026-10-29T01:10:50.406Z",
+      "updatedAt": "2026-10-29T01:11:09.314Z"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec_01",
+      "projectId": "proj_solaris_01",
+      "statement": "Operate as a cooperative non-profit program rather than a commercial rental business.",
+      "rationale": "Aligns with community skill-sharing goals and allows access to civic space at low cost.",
+      "status": "confirmed",
+      "alternativesConsidered": [
+        "Commercial rental business with deposit fees",
+        "Informal neighbor-to-neighbor spreadsheet"
+      ],
+      "createdAt": "2026-10-22T10:00:00.000Z",
+      "updatedAt": "2026-10-22T10:00:00.000Z",
+      "history": [
+        {
+          "timestamp": "2026-10-22T10:00:00.000Z",
+          "status": "confirmed",
+          "note": "Explicitly approved during Clarify stage"
+        }
+      ]
+    },
+    {
+      "id": "dec_02",
+      "projectId": "proj_solaris_01",
+      "statement": "Require a signed liability waiver and 15-minute tool safety check for high-torque power tools.",
+      "rationale": "Minimizes injury risk and ensures borrowers know proper handling techniques before taking equipment offsite.",
+      "status": "confirmed",
+      "alternativesConsidered": [
+        "High monetary deposits",
+        "Restricting power tools to onsite use only"
+      ],
+      "createdAt": "2026-10-25T16:00:00.000Z",
+      "updatedAt": "2026-10-25T16:00:00.000Z",
+      "history": [
+        {
+          "timestamp": "2026-10-25T16:00:00.000Z",
+          "status": "confirmed",
+          "note": "Approved following Examine stage risk discussion"
+        }
+      ]
+    },
+    {
+      "id": "dec_03",
+      "projectId": "proj_solaris_01",
+      "statement": "Introduce a $35/year voluntary solidarity membership fee to cover drill bits, replacement blades, and lubricant.",
+      "rationale": "Ensures consumables and maintenance are self-funding without locking out low-income neighbors.",
+      "status": "proposed",
+      "alternativesConsidered": [
+        "Pay-per-rental micro fees",
+        "100% municipal grant reliance"
+      ],
+      "createdAt": "2026-10-26T14:00:00.000Z",
+      "updatedAt": "2026-10-26T14:00:00.000Z",
+      "history": [
+        {
+          "timestamp": "2026-10-26T14:00:00.000Z",
+          "status": "proposed",
+          "note": "Generated as recommendation, awaiting user review"
+        }
+      ]
+    },
+    {
+      "projectId": "proj_11ab43cf762e6724",
+      "statement": "Updated Statement",
+      "rationale": "Rationale 1",
+      "status": "proposed",
+      "alternativesConsidered": [],
+      "id": "dec_804c219ee84d5f5f",
+      "createdAt": "2026-10-29T01:08:26.334Z",
+      "updatedAt": "2026-10-29T01:08:26.334Z",
+      "history": [
+        {
+          "timestamp": "2026-10-29T01:08:26.334Z",
+          "status": "proposed",
+          "note": "Initial recording"
+        }
+      ]
+    },
+    {
+      "projectId": "proj_07d2735932bef945",
+      "statement": "Updated Statement",
+      "rationale": "Rationale 1",
+      "status": "proposed",
+      "alternativesConsidered": [],
+      "id": "dec_e708df40a9e52d76",
+      "createdAt": "2026-10-29T01:12:19.922Z",
+      "updatedAt": "2026-10-29T01:12:19.922Z",
+      "history": [
+        {
+          "timestamp": "2026-10-29T01:12:19.922Z",
+          "status": "proposed",
+          "note": "Initial recording"
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "asm_01",
+      "projectId": "proj_solaris_01",
+      "statement": "Local neighbors will donate at least 30 working tools to populate the initial catalog.",
+      "importance": "critical",
+      "status": "supported",
+      "confidence": 85,
+      "verificationMethod": "Flyer campaign and door-to-door survey on 4 local blocks",
+      "potentialImpact": "Without initial donations, upfront capital requirement rises by $2,400.",
+      "createdAt": "2026-10-22T11:00:00.000Z",
+      "updatedAt": "2026-10-26T15:00:00.000Z"
+    },
+    {
+      "id": "asm_02",
+      "projectId": "proj_solaris_01",
+      "statement": "Community center board will approve basement storage access rent-free for the first 6 months.",
+      "importance": "critical",
+      "status": "testing",
+      "confidence": 60,
+      "verificationMethod": "Formal presentation at upcoming November board meeting",
+      "potentialImpact": "If rejected, must locate alternative civic or garage storage space.",
+      "createdAt": "2026-10-23T14:00:00.000Z",
+      "updatedAt": "2026-10-27T09:00:00.000Z"
+    },
+    {
+      "id": "asm_03",
+      "projectId": "proj_solaris_01",
+      "statement": "Volunteer repair leads will reliably commit to 4 hours per month for tool sharpening and triage.",
+      "importance": "high",
+      "status": "untested",
+      "confidence": 45,
+      "verificationMethod": "Recruitment signup sheet at maker meetup",
+      "potentialImpact": "Tool maintenance backlog could lead to broken or unsafe equipment circulating.",
+      "createdAt": "2026-10-25T11:00:00.000Z",
+      "updatedAt": "2026-10-25T11:00:00.000Z"
+    },
+    {
+      "projectId": "proj_11ab43cf762e6724",
+      "statement": "Assumption 1",
+      "importance": "critical",
+      "status": "untested",
+      "verificationMethod": "Test",
+      "id": "asm_c2f1e228c8ef5289",
+      "createdAt": "2026-10-29T01:08:26.334Z",
+      "updatedAt": "2026-10-29T01:08:26.335Z"
+    },
+    {
+      "projectId": "proj_07d2735932bef945",
+      "statement": "Assumption 1",
+      "importance": "critical",
+      "status": "untested",
+      "verificationMethod": "Test",
+      "id": "asm_6d00d7227f00b1ee",
+      "createdAt": "2026-10-29T01:12:19.923Z",
+      "updatedAt": "2026-10-29T01:12:19.923Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_01",
+      "projectId": "proj_solaris_01",
+      "description": "Neighborhood pledge survey conducted across 4 residential blocks",
+      "sourceType": "user_observation",
+      "findings": "42 neighbors pledged a total of 56 tools (including 8 drills, 3 miter saws, 14 garden tools, and multiple socket sets).",
+      "limitations": "Pledges are not yet physical drop-offs; expect 20-30% drop-off rate.",
+      "relatedAssumptionIds": [
+        "asm_01"
+      ],
+      "dateRecorded": "2026-10-26",
+      "createdAt": "2026-10-26T15:10:00.000Z"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "mls_01",
+      "projectId": "proj_solaris_01",
+      "title": "Charter & Safety Protocol Definition",
+      "description": "Solidify cooperative bylaws, liability waiver, and safety curriculum.",
+      "status": "in_progress",
+      "targetDate": "2026-11-15",
+      "order": 1
+    },
+    {
+      "id": "mls_02",
+      "projectId": "proj_solaris_01",
+      "title": "Space Preparation & Initial Tool Intake",
+      "description": "Secure community center basement room and catalog donated tools.",
+      "status": "not_started",
+      "targetDate": "2026-12-01",
+      "order": 2
+    },
+    {
+      "id": "mls_03",
+      "projectId": "proj_solaris_01",
+      "title": "30-Day Pilot Lending Program",
+      "description": "Launch checkouts to 25 charter members with weekend maintenance clinics.",
+      "status": "not_started",
+      "targetDate": "2027-01-10",
+      "order": 3
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tsk_01",
+      "projectId": "proj_solaris_01",
+      "milestoneId": "mls_01",
+      "title": "Review template tool-library liability waiver with volunteer attorney",
+      "description": "Ensure indemnification covers electrical equipment and blade sharpening.",
+      "priority": "high",
+      "status": "in_progress",
+      "estimatedEffort": "2-3 hours",
+      "isAiRecommended": false,
+      "isUserApproved": true,
+      "createdAt": "2026-10-25T16:30:00.000Z",
+      "updatedAt": "2026-10-28T10:00:00.000Z"
+    },
+    {
+      "id": "tsk_02",
+      "projectId": "proj_solaris_01",
+      "milestoneId": "mls_01",
+      "title": "Prepare 10-minute presentation for Community Center Board",
+      "description": "Include space usage sketch, cleaning schedule, and certificate of insurance proposal.",
+      "priority": "high",
+      "status": "not_started",
+      "estimatedEffort": "4 hours",
+      "isAiRecommended": true,
+      "isUserApproved": true,
+      "createdAt": "2026-10-25T16:35:00.000Z",
+      "updatedAt": "2026-10-25T16:35:00.000Z"
+    },
+    {
+      "id": "tsk_03",
+      "projectId": "proj_solaris_01",
+      "milestoneId": "mls_02",
+      "title": "Host Tool Intake Drop-Off Saturday",
+      "description": "Set up station to test, clean, barcode, and photograph donated equipment.",
+      "priority": "medium",
+      "status": "not_started",
+      "estimatedEffort": "1 weekend day",
+      "isAiRecommended": true,
+      "isUserApproved": true,
+      "createdAt": "2026-10-26T11:00:00.000Z",
+      "updatedAt": "2026-10-26T11:00:00.000Z"
+    },
+    {
+      "projectId": "proj_11ab43cf762e6724",
+      "title": "Task 1",
+      "description": "Desc",
+      "priority": "high",
+      "status": "not_started",
+      "isAiRecommended": false,
+      "isUserApproved": true,
+      "id": "tsk_532d06014e55da49",
+      "createdAt": "2026-10-29T01:08:26.335Z",
+      "updatedAt": "2026-10-29T01:08:26.335Z"
+    },
+    {
+      "projectId": "proj_07d2735932bef945",
+      "title": "Task 1",
+      "description": "Desc",
+      "priority": "high",
+      "status": "not_started",
+      "isAiRecommended": false,
+      "isUserApproved": true,
+      "id": "tsk_c40da7cfc49b4b88",
+      "createdAt": "2026-10-29T01:12:19.924Z",
+      "updatedAt": "2026-10-29T01:12:19.924Z"
+    }
+  ]
+}
