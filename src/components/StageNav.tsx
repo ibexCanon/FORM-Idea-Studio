@@ -1,7 +1,8 @@
 import React from 'react';
 import { STAGES, getStageInfo } from '../lib/stages.ts';
 import { DevelopmentStage } from '../types/index.ts';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Lock } from 'lucide-react';
+import { useSubscription } from '../context/SubscriptionContext.tsx';
 
 interface StageNavProps {
   currentStage: DevelopmentStage;
@@ -9,6 +10,7 @@ interface StageNavProps {
 }
 
 export const StageNav: React.FC<StageNavProps> = ({ currentStage, onSelectStage }) => {
+  const { isSubscribed } = useSubscription();
   const currentStageInfo = getStageInfo(currentStage);
 
   return (
@@ -19,6 +21,7 @@ export const StageNav: React.FC<StageNavProps> = ({ currentStage, onSelectStage 
           {STAGES.map((s, idx) => {
             const isCurrent = s.id === currentStage;
             const isPast = s.number < currentStageInfo.number;
+            const isLocked = s.id === 'examine' && !isSubscribed;
 
             return (
               <React.Fragment key={s.id}>
@@ -42,7 +45,13 @@ export const StageNav: React.FC<StageNavProps> = ({ currentStage, onSelectStage 
                         : 'border border-[#E6E6E3] text-[#8E8D88]'
                     }`}
                   >
-                    {isPast ? <Check className="h-3 w-3 stroke-[2.5]" /> : s.number}
+                    {isLocked ? (
+                      <Lock className="h-3 w-3" />
+                    ) : isPast ? (
+                      <Check className="h-3 w-3 stroke-[2.5]" />
+                    ) : (
+                      s.number
+                    )}
                   </span>
                   <div className="flex flex-col">
                     <span className="text-xs font-semibold tracking-tight">{s.name}</span>

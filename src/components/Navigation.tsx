@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useProject } from '../context/ProjectContext.tsx';
+import { useSubscription } from '../context/SubscriptionContext.tsx';
 
 interface NavigationProps {
   currentTab: 'studio' | 'projects' | 'guide' | 'settings';
@@ -30,6 +31,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 }) => {
   const { user, logout } = useAuth();
   const { projects, currentProject, selectProject } = useProject();
+  const { isSubscribed, paymentLink } = useSubscription();
   const [projectDropdownOpen, setProjectDropdownOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -187,8 +189,18 @@ export const Navigation: React.FC<NavigationProps> = ({
           )}
         </nav>
 
-        {/* Right Section: New Project & Account Menu */}
+        {/* Right Section: Subscribe, New Project & Account Menu */}
         <div className="flex items-center gap-2.5">
+          {!isSubscribed && (
+            <a
+              href={paymentLink}
+              target="_self"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#121211] bg-[#d9fa75] hover:bg-[#e4ff9c] text-[#121211] px-3 py-1.5 text-xs font-semibold transition-colors"
+            >
+              <span>Subscribe Monthly</span>
+            </a>
+          )}
+
           {user && (
             <button
               onClick={onOpenNewProject}
@@ -312,7 +324,17 @@ export const Navigation: React.FC<NavigationProps> = ({
             <span>Settings</span>
           </button>
 
-          <div className="pt-2 border-t border-[#E6E6E3]">
+          <div className="pt-2 border-t border-[#E6E6E3] space-y-2">
+            {!isSubscribed && (
+              <a
+                href={paymentLink}
+                target="_self"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex w-full items-center justify-center gap-2 rounded-md border border-[#121211] bg-[#d9fa75] hover:bg-[#e4ff9c] text-[#121211] py-2 text-sm font-semibold"
+              >
+                <span>Subscribe Monthly</span>
+              </a>
+            )}
             <button
               onClick={() => {
                 setMobileMenuOpen(false);

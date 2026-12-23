@@ -16,6 +16,8 @@ import { NewProjectModal } from './components/NewProjectModal.tsx';
 import { AuthModal } from './components/AuthModal.tsx';
 import { ExportModal } from './components/ExportModal.tsx';
 import { FormGuide } from './components/guide/FormGuide.tsx';
+import { SubscribedBanner } from './components/SubscribedBanner.tsx';
+import { SubscriptionProvider } from './context/SubscriptionContext.tsx';
 import { Compass, RefreshCw } from 'lucide-react';
 
 function StudioApp() {
@@ -67,6 +69,7 @@ function StudioApp() {
   if (viewMode === 'landing' && !user) {
     return (
       <>
+        <SubscribedBanner />
         <LandingPage
           onEnterStudio={() => {
             setViewMode('studio');
@@ -91,6 +94,7 @@ function StudioApp() {
 
   return (
     <div className="min-h-screen bg-[#FBFBFA] text-[#121211] flex flex-col font-sans">
+      <SubscribedBanner />
       {/* Navigation Shell */}
       <Navigation
         currentTab={currentTab}
@@ -235,10 +239,12 @@ function StudioApp() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <ProjectProvider>
-        <StudioApp />
-      </ProjectProvider>
-    </AuthProvider>
+    <SubscriptionProvider>
+      <AuthProvider>
+        <ProjectProvider>
+          <StudioApp />
+        </ProjectProvider>
+      </AuthProvider>
+    </SubscriptionProvider>
   );
 }

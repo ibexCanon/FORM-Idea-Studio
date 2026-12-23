@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useProject } from '../context/ProjectContext.tsx';
+import { useSubscription } from '../context/SubscriptionContext.tsx';
 
 interface SettingsViewProps {
   onOpenExport?: () => void;
@@ -20,6 +21,7 @@ interface SettingsViewProps {
 export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenExport }) => {
   const { user, logout } = useAuth();
   const { currentProject, deleteCurrentProject } = useProject();
+  const { isSubscribed, paymentLink } = useSubscription();
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [confirmInput, setConfirmInput] = useState('');
   const [deleting, setDeleting] = useState(false);
@@ -77,6 +79,31 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenExport }) => {
             <span>Sign Out</span>
           </button>
         </div>
+      </div>
+
+      {/* Subscription Card */}
+      <div className="rounded-xl border border-[#E6E6E3] bg-white p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#121211]">
+            <CheckCircle2 className={`h-4 w-4 ${isSubscribed ? 'text-emerald-600' : 'text-[#8E8D88]'}`} />
+            <span>{isSubscribed ? 'Full Access Unlocked' : 'FORM Monthly Subscription'}</span>
+          </div>
+          <p className="text-xs text-[#6B6964]">
+            {isSubscribed
+              ? 'You have full access to the Idea Stress-Test Loop (Examine stage and Reality Check voice).'
+              : 'Unlock the Idea Stress-Test Loop, including the Examine stage and Reality Check voice.'}
+          </p>
+        </div>
+
+        {!isSubscribed && (
+          <a
+            href={paymentLink}
+            target="_self"
+            className="inline-flex shrink-0 items-center justify-center rounded-md border border-[#121211] bg-[#d9fa75] hover:bg-[#e4ff9c] text-[#121211] px-4 py-2 text-xs font-semibold transition-colors"
+          >
+            Subscribe Monthly
+          </a>
+        )}
       </div>
 
       {/* Privacy, Security & AI Governance */}

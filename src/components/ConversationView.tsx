@@ -10,10 +10,12 @@ import {
   RefreshCw,
   Lightbulb,
   CornerDownRight,
-  ChevronRight
+  ChevronRight,
+  Lock
 } from 'lucide-react';
 import { ConversationMessage, DevelopmentStage } from '../types/index.ts';
 import { useProject } from '../context/ProjectContext.tsx';
+import { useSubscription } from '../context/SubscriptionContext.tsx';
 import { getStageInfo } from '../lib/stages.ts';
 
 interface ConversationViewProps {
@@ -31,8 +33,10 @@ export const ConversationView: React.FC<ConversationViewProps> = ({ onTransition
     decisions,
     memories
   } = useProject();
+  const { isSubscribed, paymentLink } = useSubscription();
 
   const [input, setInput] = useState('');
+  const [realityCheckActive, setRealityCheckActive] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -246,45 +250,83 @@ export const ConversationView: React.FC<ConversationViewProps> = ({ onTransition
 
       {/* Input Formulation Area */}
       <div className="pt-3 border-t border-[#E6E6E3] bg-[#FBFBFA]">
-        <form onSubmit={handleSubmit} className="relative">
-          <div className="overflow-hidden rounded-xl border border-[#D8D8D4] bg-white shadow-xs focus-within:border-[#121211] focus-within:ring-1 focus-within:ring-[#121211] transition-all">
-            <textarea
-              value={input}
-              onChange={e => setInput(e.target.value)}
-              onKeyDown={e => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  handleSubmit(e);
-                }
-              }}
-              placeholder={`Respond to the question or share thoughts on ${currentStageInfo.name}... (Enter to send, Shift+Enter for new line)`}
-              rows={3}
-              className="w-full resize-none border-0 bg-transparent p-3.5 text-sm text-[#121211] placeholder:text-[#8E8D88] focus:outline-none"
-              disabled={sendingMessage}
-            />
-
-            <div className="flex items-center justify-between border-t border-[#F0F0EE] bg-[#FAF9F6] px-3.5 py-2">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B6964]">
-                  Active Focus:
-                </span>
-                <span className="rounded bg-white border border-[#E6E6E3] px-2 py-0.5 text-[11px] font-medium text-[#121211]">
-                  Stage {currentStageInfo.number}: {currentStageInfo.name}
-                </span>
+        {currentProject.currentStage === 'examine' && !isSubscribed ? (
+          <div className="rounded-xl border border-[#121211]/20 bg-white p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">
+                <Lock className="h-3.5 w-3.5" />
+                <span>Idea Stress-Test Loop</span>
               </div>
-
-              <button
-                type="submit"
-                disabled={!input.trim() || sendingMessage}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#121211] hover:bg-neutral-800 disabled:opacity-40 text-white px-3.5 py-1.5 text-xs font-semibold shadow-xs transition-colors"
-                aria-label="Send message to Form development partner"
-              >
-                <span>Send</span>
-                <Send className="h-3 w-3" />
-              </button>
+              <h4 className="text-sm font-bold text-[#121211]">
+                Unlock the Examine Stage &amp; Reality Check Voice
+              </h4>
+              <p className="text-xs text-[#6B6964] max-w-lg leading-relaxed">
+                Subscribe monthly for full access to interactive stress-testing, constructive assumption challenges, and the Reality Check voice inside FORM.
+              </p>
             </div>
+            <a
+              href={paymentLink}
+              target="_self"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#121211] bg-[#d9fa75] hover:bg-[#e4ff9c] text-[#121211] px-4 py-2.5 text-xs font-semibold transition-colors shadow-2xs"
+            >
+              Subscribe Monthly
+            </a>
           </div>
-        </form>
+        ) : (
+          <form onSubmit={handleSubmit} className="relative">
+            <div className="overflow-hidden rounded-xl border border-[#D8D8D4] bg-white shadow-xs focus-within:border-[#121211] focus-within:ring-1 focus-within:ring-[#121211] transition-all">
+              <textarea
+                value={input}
+                onChange={e => setInput(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSubmit(e);
+                  }
+                }}
+                placeholder={`Respond to the question or share thoughts on ${currentStageInfo.name}... (Enter to send, Shift+Enter for new line)`}
+                rows={3}
+                className="w-full resize-none border-0 bg-transparent p-3.5 text-sm text-[#121211] placeholder:text-[#8E8D88] focus:outline-none"
+                disabled={sendingMessage}
+              />
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F0F0EE] bg-[#FAF9F6] px-3.5 py-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B6964]">
+                    Active Focus:
+                  </span>
+                  <span className="rounded bg-white border border-[#E6E6E3] px-2 py-0.5 text-[11px] font-medium text-[#121211]">
+                    Stage {currentStageInfo.number}: {currentStageInfo.name}
+                  </span>
+                  {currentProject.currentStage === 'examine' && isSubscribed && (
+                    <button
+                      type="button"
+                      onClick={() => setRealityCheckActive(prev => !prev)}
+                      className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                        realityCheckActive
+                          ? 'border-[#121211] bg-[#d9fa75] text-[#121211]'
+                          : 'border-[#E6E6E3] bg-white text-[#6B6964] hover:text-[#121211]'
+                      }`}
+                    >
+                      <ShieldAlert className="h-3 w-3" />
+                      <span>Reality Check Voice</span>
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={!input.trim() || sendingMessage}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#121211] hover:bg-neutral-800 disabled:opacity-40 text-white px-3.5 py-1.5 text-xs font-semibold shadow-xs transition-colors"
+                  aria-label="Send message to Form development partner"
+                >
+                  <span>Send</span>
+                  <Send className="h-3 w-3" />
+                </button>
+              </div>
+            </div>
+          </form>
+        )}
       </div>
     </div>
   );
