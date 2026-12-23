@@ -10,6 +10,13 @@ import {
   Task,
   ProjectReadiness
 } from '../types/index.ts';
+import {
+  clearDemoSession,
+  demoStore,
+  getDemoUser,
+  isDemoMode,
+  startDemoSession
+} from './demoStore.ts';
 
 const TOKEN_KEY = 'form_auth_token';
 
@@ -66,171 +73,241 @@ export const api = {
       body: JSON.stringify(body)
     }),
 
-  loginDemo: () =>
-    request<{ user: User; token: string }>('/api/auth/demo', {
-      method: 'POST'
-    }),
+  loginDemo: () => Promise.resolve(startDemoSession()),
 
-  getMe: () => request<{ user: User }>('/api/auth/me'),
+  getMe: () =>
+    isDemoMode()
+      ? Promise.resolve({ user: getDemoUser() })
+      : request<{ user: User }>('/api/auth/me'),
 
-  logout: () =>
-    request<{ success: boolean }>('/api/auth/logout', {
+  logout: () => {
+    if (isDemoMode()) {
+      clearDemoSession();
+      return Promise.resolve({ success: true });
+    }
+    return request<{ success: boolean }>('/api/auth/logout', {
       method: 'POST'
-    }),
+    });
+  },
 
   // Projects
-  getProjects: () => request<{ projects: Project[] }>('/api/projects'),
+  getProjects: () =>
+    isDemoMode()
+      ? demoStore.getProjects()
+      : request<{ projects: Project[] }>('/api/projects'),
 
   createProject: (data: { title: string; description: string }) =>
-    request<{ project: Project }>('/api/projects', {
-      method: 'POST',
-      body: JSON.stringify(data)
-    }),
+    isDemoMode()
+      ? demoStore.createProject(data)
+      : request<{ project: Project }>('/api/projects', {
+          method: 'POST',
+          body: JSON.stringify(data)
+        }),
 
-  getProject: (id: string) => request<{ project: Project }>(`/api/projects/${id}`),
+  getProject: (id: string) =>
+    isDemoMode()
+      ? demoStore.getProject(id)
+      : request<{ project: Project }>(`/api/projects/${id}`),
 
   updateProject: (id: string, updates: Partial<Project>) =>
-    request<{ project: Project }>(`/api/projects/${id}`, {
-      method: 'PUT',
-      body: JSON.stringify(updates)
-    }),
+    isDemoMode()
+      ? demoStore.updateProject(id, updates)
+      : request<{ project: Project }>(`/api/projects/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify(updates)
+        }),
 
   deleteProject: (id: string) =>
-    request<{ success: boolean }>(`/api/projects/${id}`, {
-      method: 'DELETE'
-    }),
+    isDemoMode()
+      ? demoStore.deleteProject(id)
+      : request<{ success: boolean }>(`/api/projects/${id}`, {
+          method: 'DELETE'
+        }),
 
   // Messages
   getMessages: (projectId: string) =>
-    request<{ messages: ConversationMessage[] }>(`/api/projects/${projectId}/messages`),
+    isDemoMode()
+      ? demoStore.getMessages(projectId)
+      : request<{ messages: ConversationMessage[] }>(`/api/projects/${projectId}/messages`),
 
   sendMessage: (projectId: string, content: string, stage?: string) =>
-    request<{
-      userMessage: ConversationMessage;
-      assistantMessage: ConversationMessage;
-      updatedProject: Project;
-    }>(`/api/projects/${projectId}/messages`, {
-      method: 'POST',
-      body: JSON.stringify({ content, stage })
-    }),
+    isDemoMode()
+      ? demoStore.sendMessage(projectId, content, stage)
+      : request<{
+          userMessage: ConversationMessage;
+          assistantMessage: ConversationMessage;
+          updatedProject: Project;
+        }>(`/api/projects/${projectId}/messages`, {
+          method: 'POST',
+          body: JSON.stringify({ content, stage })
+        }),
 
   // Decisions
   getDecisions: (projectId: string) =>
-    request<{ decisions: Decision[] }>(`/api/projects/${projectId}/decisions`),
+    isDemoMode()
+      ? demoStore.getDecisions(projectId)
+      : request<{ decisions: Decision[] }>(`/api/projects/${projectId}/decisions`),
 
   createDecision: (projectId: string, data: Partial<Decision>) =>
-    request<{ decision: Decision }>(`/api/projects/${projectId}/decisions`, {
-      method: 'POST',
-      body: JSON.stringify(data)
-    }),
+    isDemoMode()
+      ? demoStore.createDecision(projectId, data)
+      : request<{ decision: Decision }>(`/api/projects/${projectId}/decisions`, {
+          method: 'POST',
+          body: JSON.stringify(data)
+        }),
 
   updateDecision: (projectId: string, decisionId: string, updates: Partial<Decision>) =>
-    request<{ decision: Decision }>(`/api/projects/${projectId}/decisions/${decisionId}`, {
-      method: 'PUT',
-      body: JSON.stringify(updates)
-    }),
+    isDemoMode()
+      ? demoStore.updateDecision(projectId, decisionId, updates)
+      : request<{ decision: Decision }>(`/api/projects/${projectId}/decisions/${decisionId}`, {
+          method: 'PUT',
+          body: JSON.stringify(updates)
+        }),
 
   // Assumptions & Evidence
   getAssumptions: (projectId: string) =>
-    request<{ assumptions: Assumption[] }>(`/api/projects/${projectId}/assumptions`),
+    isDemoMode()
+      ? demoStore.getAssumptions(projectId)
+      : request<{ assumptions: Assumption[] }>(`/api/projects/${projectId}/assumptions`),
 
   createAssumption: (projectId: string, data: Partial<Assumption>) =>
-    request<{ assumption: Assumption }>(`/api/projects/${projectId}/assumptions`, {
-      method: 'POST',
-      body: JSON.stringify(data)
-    }),
+    isDemoMode()
+      ? demoStore.createAssumption(projectId, data)
+      : request<{ assumption: Assumption }>(`/api/projects/${projectId}/assumptions`, {
+          method: 'POST',
+          body: JSON.stringify(data)
+        }),
 
   updateAssumption: (projectId: string, assumptionId: string, updates: Partial<Assumption>) =>
-    request<{ assumption: Assumption }>(`/api/projects/${projectId}/assumptions/${assumptionId}`, {
-      method: 'PUT',
-      body: JSON.stringify(updates)
-    }),
+    isDemoMode()
+      ? demoStore.updateAssumption(projectId, assumptionId, updates)
+      : request<{ assumption: Assumption }>(
+          `/api/projects/${projectId}/assumptions/${assumptionId}`,
+          {
+            method: 'PUT',
+            body: JSON.stringify(updates)
+          }
+        ),
 
   deleteAssumption: (projectId: string, assumptionId: string) =>
-    request<{ success: boolean }>(`/api/projects/${projectId}/assumptions/${assumptionId}`, {
-      method: 'DELETE'
-    }),
+    isDemoMode()
+      ? demoStore.deleteAssumption(projectId, assumptionId)
+      : request<{ success: boolean }>(`/api/projects/${projectId}/assumptions/${assumptionId}`, {
+          method: 'DELETE'
+        }),
 
   getEvidence: (projectId: string) =>
-    request<{ evidence: Evidence[] }>(`/api/projects/${projectId}/evidence`),
+    isDemoMode()
+      ? demoStore.getEvidence(projectId)
+      : request<{ evidence: Evidence[] }>(`/api/projects/${projectId}/evidence`),
 
   createEvidence: (projectId: string, data: Partial<Evidence>) =>
-    request<{ evidence: Evidence }>(`/api/projects/${projectId}/evidence`, {
-      method: 'POST',
-      body: JSON.stringify(data)
-    }),
+    isDemoMode()
+      ? demoStore.createEvidence(projectId, data)
+      : request<{ evidence: Evidence }>(`/api/projects/${projectId}/evidence`, {
+          method: 'POST',
+          body: JSON.stringify(data)
+        }),
 
   deleteEvidence: (projectId: string, evidenceId: string) =>
-    request<{ success: boolean }>(`/api/projects/${projectId}/evidence/${evidenceId}`, {
-      method: 'DELETE'
-    }),
+    isDemoMode()
+      ? demoStore.deleteEvidence(projectId, evidenceId)
+      : request<{ success: boolean }>(`/api/projects/${projectId}/evidence/${evidenceId}`, {
+          method: 'DELETE'
+        }),
 
   // Milestones & Tasks
   getMilestones: (projectId: string) =>
-    request<{ milestones: Milestone[] }>(`/api/projects/${projectId}/milestones`),
+    isDemoMode()
+      ? demoStore.getMilestones(projectId)
+      : request<{ milestones: Milestone[] }>(`/api/projects/${projectId}/milestones`),
 
   createMilestone: (projectId: string, data: Partial<Milestone>) =>
-    request<{ milestone: Milestone }>(`/api/projects/${projectId}/milestones`, {
-      method: 'POST',
-      body: JSON.stringify(data)
-    }),
+    isDemoMode()
+      ? demoStore.createMilestone(projectId, data)
+      : request<{ milestone: Milestone }>(`/api/projects/${projectId}/milestones`, {
+          method: 'POST',
+          body: JSON.stringify(data)
+        }),
 
   updateMilestone: (projectId: string, milestoneId: string, updates: Partial<Milestone>) =>
-    request<{ milestone: Milestone }>(`/api/projects/${projectId}/milestones/${milestoneId}`, {
-      method: 'PUT',
-      body: JSON.stringify(updates)
-    }),
+    isDemoMode()
+      ? demoStore.updateMilestone(projectId, milestoneId, updates)
+      : request<{ milestone: Milestone }>(`/api/projects/${projectId}/milestones/${milestoneId}`, {
+          method: 'PUT',
+          body: JSON.stringify(updates)
+        }),
 
   getTasks: (projectId: string) =>
-    request<{ tasks: Task[] }>(`/api/projects/${projectId}/tasks`),
+    isDemoMode()
+      ? demoStore.getTasks(projectId)
+      : request<{ tasks: Task[] }>(`/api/projects/${projectId}/tasks`),
 
   createTask: (projectId: string, data: Partial<Task>) =>
-    request<{ task: Task }>(`/api/projects/${projectId}/tasks`, {
-      method: 'POST',
-      body: JSON.stringify(data)
-    }),
+    isDemoMode()
+      ? demoStore.createTask(projectId, data)
+      : request<{ task: Task }>(`/api/projects/${projectId}/tasks`, {
+          method: 'POST',
+          body: JSON.stringify(data)
+        }),
 
   updateTask: (projectId: string, taskId: string, updates: Partial<Task>) =>
-    request<{ task: Task }>(`/api/projects/${projectId}/tasks/${taskId}`, {
-      method: 'PUT',
-      body: JSON.stringify(updates)
-    }),
+    isDemoMode()
+      ? demoStore.updateTask(projectId, taskId, updates)
+      : request<{ task: Task }>(`/api/projects/${projectId}/tasks/${taskId}`, {
+          method: 'PUT',
+          body: JSON.stringify(updates)
+        }),
 
   deleteTask: (projectId: string, taskId: string) =>
-    request<{ success: boolean }>(`/api/projects/${projectId}/tasks/${taskId}`, {
-      method: 'DELETE'
-    }),
+    isDemoMode()
+      ? demoStore.deleteTask(projectId, taskId)
+      : request<{ success: boolean }>(`/api/projects/${projectId}/tasks/${taskId}`, {
+          method: 'DELETE'
+        }),
 
   // Memories
   getMemories: (projectId: string) =>
-    request<{ memories: ProjectMemoryItem[] }>(`/api/projects/${projectId}/memories`),
+    isDemoMode()
+      ? demoStore.getMemories(projectId)
+      : request<{ memories: ProjectMemoryItem[] }>(`/api/projects/${projectId}/memories`),
 
   createMemory: (projectId: string, data: Partial<ProjectMemoryItem>) =>
-    request<{ memory: ProjectMemoryItem }>(`/api/projects/${projectId}/memories`, {
-      method: 'POST',
-      body: JSON.stringify(data)
-    }),
+    isDemoMode()
+      ? demoStore.createMemory(projectId, data)
+      : request<{ memory: ProjectMemoryItem }>(`/api/projects/${projectId}/memories`, {
+          method: 'POST',
+          body: JSON.stringify(data)
+        }),
 
   updateMemory: (projectId: string, memoryId: string, updates: Partial<ProjectMemoryItem>) =>
-    request<{ memory: ProjectMemoryItem }>(`/api/projects/${projectId}/memories/${memoryId}`, {
-      method: 'PUT',
-      body: JSON.stringify(updates)
-    }),
+    isDemoMode()
+      ? demoStore.updateMemory(projectId, memoryId, updates)
+      : request<{ memory: ProjectMemoryItem }>(`/api/projects/${projectId}/memories/${memoryId}`, {
+          method: 'PUT',
+          body: JSON.stringify(updates)
+        }),
 
   // Readiness
   getReadiness: (projectId: string) =>
-    request<{ readiness: ProjectReadiness }>(`/api/projects/${projectId}/readiness`),
+    isDemoMode()
+      ? demoStore.getReadiness(projectId)
+      : request<{ readiness: ProjectReadiness }>(`/api/projects/${projectId}/readiness`),
 
   // Roadmap generation
   generateRoadmap: (projectId: string) =>
-    request<{ milestones: Milestone[]; tasks: Task[] }>(
-      `/api/projects/${projectId}/generate-roadmap`,
-      { method: 'POST' }
-    ),
+    isDemoMode()
+      ? demoStore.generateRoadmap(projectId)
+      : request<{ milestones: Milestone[]; tasks: Task[] }>(
+          `/api/projects/${projectId}/generate-roadmap`,
+          { method: 'POST' }
+        ),
 
   // Export
   getExport: (projectId: string) =>
-    request<{ markdown: string; filename: string; project: Project; readiness: ProjectReadiness }>(
-      `/api/projects/${projectId}/export`
-    )
+    isDemoMode()
+      ? demoStore.getExport(projectId)
+      : request<{ markdown: string; filename: string; project: Project; readiness: ProjectReadiness }>(
+          `/api/projects/${projectId}/export`
+        )
 };

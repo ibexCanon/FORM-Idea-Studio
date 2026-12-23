@@ -71,6 +71,30 @@
         "theme": "light",
         "compactView": false
       }
+    },
+    {
+      "id": "usr_dc83005615dfe7b5",
+      "email": "test_user_1797983916540@example.com",
+      "name": "Test User 1",
+      "createdAt": "2026-12-22T23:58:36.547Z",
+      "passwordHash": "1e0a9de97c3a2eb7bd7db1c4278cf19f474a18216cee39216ad8b55a3c188a2f4ad7e46e88e491a54220fbc73584ab464511996f0890f6b7a781bcc2a1fc2f2f",
+      "salt": "9a7d9e6d8721b15acb0bfb68119f0540",
+      "preferences": {
+        "theme": "light",
+        "compactView": false
+      }
+    },
+    {
+      "id": "usr_7a0dda9dd170ab2e",
+      "email": "safe_user_1797983916552@example.com",
+      "name": "Safe User",
+      "createdAt": "2026-12-22T23:58:36.559Z",
+      "passwordHash": "63973213417861cf55201a689f883650be9aed384b12d63aba863f9481de9a906bcc3c53cdea03cc4bc9919d9be838688b216e111c9ec1c923cec823a67a3247",
+      "salt": "accc073f28f36016e7d67d3e98a4bf9c",
+      "preferences": {
+        "theme": "light",
+        "compactView": false
+      }
     }
   ],
   "sessions": [
@@ -231,6 +255,40 @@
       "nextRecommendedAction": "Articulate the primary intention and what success means to you.",
       "createdAt": "2026-10-29T01:12:19.922Z",
       "updatedAt": "2026-10-29T01:12:19.922Z"
+    },
+    {
+      "id": "proj_4ce73dd97056cf5e",
+      "ownerId": "usr_dc83005615dfe7b5",
+      "title": "Project 1",
+      "description": "Desc 1",
+      "originalIntention": "Desc 1",
+      "currentConcept": "Desc 1",
+      "currentStage": "discover",
+      "projectType": "general",
+      "status": "active",
+      "targetAudience": "",
+      "successDefinition": "",
+      "unresolvedQuestion": "What is the core problem and who does this serve?",
+      "nextRecommendedAction": "Articulate the primary intention and what success means to you.",
+      "createdAt": "2026-12-22T23:58:36.548Z",
+      "updatedAt": "2026-12-22T23:58:36.548Z"
+    },
+    {
+      "id": "proj_28404fb2da3c5f1c",
+      "ownerId": "usr_dc83005615dfe7b5",
+      "title": "Project 2",
+      "description": "Desc 2",
+      "originalIntention": "Desc 2",
+      "currentConcept": "Desc 2",
+      "currentStage": "discover",
+      "projectType": "general",
+      "status": "active",
+      "targetAudience": "",
+      "successDefinition": "",
+      "unresolvedQuestion": "What is the core problem and who does this serve?",
+      "nextRecommendedAction": "Articulate the primary intention and what success means to you.",
+      "createdAt": "2026-12-22T23:58:36.548Z",
+      "updatedAt": "2026-12-22T23:58:36.548Z"
     }
   ],
   "messages": [
@@ -529,6 +587,23 @@
           "note": "Initial recording"
         }
       ]
+    },
+    {
+      "projectId": "proj_4ce73dd97056cf5e",
+      "statement": "Updated Statement",
+      "rationale": "Rationale 1",
+      "status": "proposed",
+      "alternativesConsidered": [],
+      "id": "dec_ab6efdfe1b4acc69",
+      "createdAt": "2026-12-22T23:58:36.549Z",
+      "updatedAt": "2026-12-22T23:58:36.549Z",
+      "history": [
+        {
+          "timestamp": "2026-12-22T23:58:36.549Z",
+          "status": "proposed",
+          "note": "Initial recording"
+        }
+      ]
     }
   ],
   "assumptions": [
@@ -587,6 +662,16 @@
       "id": "asm_6d00d7227f00b1ee",
       "createdAt": "2026-10-29T01:12:19.923Z",
       "updatedAt": "2026-10-29T01:12:19.923Z"
+    },
+    {
+      "projectId": "proj_4ce73dd97056cf5e",
+      "statement": "Assumption 1",
+      "importance": "critical",
+      "status": "untested",
+      "verificationMethod": "Test",
+      "id": "asm_6f241bd645331764",
+      "createdAt": "2026-12-22T23:58:36.549Z",
+      "updatedAt": "2026-12-22T23:58:36.549Z"
     }
   ],
   "evidence": [
@@ -699,6 +784,18 @@
       "id": "tsk_c40da7cfc49b4b88",
       "createdAt": "2026-10-29T01:12:19.924Z",
       "updatedAt": "2026-10-29T01:12:19.924Z"
+    },
+    {
+      "projectId": "proj_4ce73dd97056cf5e",
+      "title": "Task 1",
+      "description": "Desc",
+      "priority": "high",
+      "status": "not_started",
+      "isAiRecommended": false,
+      "isUserApproved": true,
+      "id": "tsk_3a71352bc5109989",
+      "createdAt": "2026-12-22T23:58:36.550Z",
+      "updatedAt": "2026-12-22T23:58:36.550Z"
     }
   ]
 }

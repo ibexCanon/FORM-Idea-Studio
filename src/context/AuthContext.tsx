@@ -1,6 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '../types/index.ts';
 import { api, getStoredToken, setStoredToken } from '../lib/api.ts';
+import {
+  clearDemoSession,
+  getDemoUser,
+  isDemoMode,
+  startDemoSession
+} from '../lib/demoStore.ts';
 
 interface AuthContextType {
   user: User | null;
@@ -22,6 +28,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     async function initAuth() {
+      if (isDemoMode()) {
+        setUser(getDemoUser());
+        setLoading(false);
+        return;
+      }
+
       const token = getStoredToken();
       if (!token) {
         setLoading(false);
@@ -45,6 +57,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setError(null);
     try {
       const res = await api.login({ email, password });
+      clearDemoSession();
       setStoredToken(res.token);
       setUser(res.user);
     } catch (err: any) {
@@ -57,6 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setError(null);
     try {
       const res = await api.register({ email, password, name });
+      clearDemoSession();
       setStoredToken(res.token);
       setUser(res.user);
     } catch (err: any) {
@@ -67,17 +81,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const loginDemo = async () => {
     setError(null);
-    try {
-      const res = await api.loginDemo();
-      setStoredToken(res.token);
-      setUser(res.user);
-    } catch (err: any) {
-      setError(err.message || 'Demo login failed');
-      throw err;
-    }
+    const res = startDemoSession();
+    setUser(res.user);
   };
 
   const logout = async () => {
+    if (isDemoMode()) {
+      clearDemoSession();
+      setUser(null);
+      return;
+    }
     try {
       await api.logout();
     } catch {
