@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AuthProvider, useAuth } from './context/AuthContext.tsx';
 import { ProjectProvider, useProject } from './context/ProjectContext.tsx';
 import { Navigation } from './components/Navigation.tsx';
@@ -243,6 +244,7 @@ export default function App() {
       <AuthProvider>
         <ProjectProvider>
           <StudioApp />
+          <SpeedInsights />
         </ProjectProvider>
       </AuthProvider>
     </SubscriptionProvider>
