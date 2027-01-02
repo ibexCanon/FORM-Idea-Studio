@@ -206,7 +206,7 @@ export const RoadmapView: React.FC = () => {
                 {/* Milestone Tasks */}
                 <div className="space-y-2">
                   {milestoneTasks.length === 0 ? (
-                    <p className="text-xs text-[#8E8D88] italic py-1">No tasks in this milestone.</p>
+                    <p className="text-xs text-[#5C5A55] italic py-1">No tasks in this milestone.</p>
                   ) : (
                     milestoneTasks.map(t => {
                       const isDone = t.status === 'completed';
@@ -244,7 +244,7 @@ export const RoadmapView: React.FC = () => {
                                 </span>
                                 {priorityBadge(t.priority)}
                                 {t.estimatedEffort && (
-                                  <span className="font-mono text-[10px] text-[#8E8D88]">
+                                  <span className="font-mono text-[10px] text-[#5C5A55]">
                                     {t.estimatedEffort}
                                   </span>
                                 )}
@@ -270,11 +270,13 @@ export const RoadmapView: React.FC = () => {
                           </div>
 
                           <button
+                            type="button"
                             onClick={() => deleteTask(t.id)}
-                            className="p-1 text-[#A9A8A4] hover:text-red-600 rounded transition-colors"
+                            className="p-1 text-[#5C5A55] hover:text-red-700 rounded transition-colors"
                             title="Delete task"
+                            aria-label={`Delete task: ${t.title}`}
                           >
-                            <Trash2 className="h-3 w-3" />
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
                       );
@@ -304,34 +306,38 @@ export const RoadmapView: React.FC = () => {
                       >
                         <div className="flex items-start gap-2.5">
                           <button
+                            type="button"
                             onClick={() => toggleTaskStatus(t.id)}
                             className="mt-0.5 text-[#121211] hover:text-[#1D4ED8]"
+                            aria-label={isDone ? `Mark "${t.title}" in progress` : `Mark "${t.title}" complete`}
                           >
                             {isDone ? (
-                              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                              <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
                             ) : (
-                              <Circle className="h-4 w-4 text-[#A9A8A4]" />
+                              <Circle className="h-4 w-4 text-[#5C5A55]" aria-hidden="true" />
                             )}
                           </button>
                           <div>
                             <span
                               className={`text-xs font-semibold ${
-                                isDone ? 'line-through text-[#6B6964]' : 'text-[#121211]'
+                                isDone ? 'line-through text-[#5C5A55]' : 'text-[#121211]'
                               }`}
                             >
                               {t.title}
                             </span>
                             {t.description && (
-                              <p className="text-[11px] text-[#6B6964] mt-0.5">{t.description}</p>
+                              <p className="text-[11px] text-[#5C5A55] mt-0.5">{t.description}</p>
                             )}
                           </div>
                         </div>
 
                         <button
+                          type="button"
                           onClick={() => deleteTask(t.id)}
-                          className="p-1 text-[#A9A8A4] hover:text-red-600 rounded"
+                          className="p-1 text-[#5C5A55] hover:text-red-700 rounded"
+                          aria-label={`Delete task: ${t.title}`}
                         >
-                          <Trash2 className="h-3 w-3" />
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       </div>
                     );
@@ -349,10 +355,12 @@ export const RoadmapView: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#E6E6E3] pb-3">
               <h3 className="text-sm font-bold text-[#121211]">Add Action Item</h3>
               <button
+                type="button"
                 onClick={() => setShowAddTaskModal(false)}
-                className="text-[#8E8D88] hover:text-[#121211]"
+                aria-label="Close add action item dialog"
+                className="text-[#5C5A55] hover:text-[#121211] rounded p-1"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -429,10 +437,12 @@ export const RoadmapView: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#E6E6E3] pb-3">
               <h3 className="text-sm font-bold text-[#121211]">Create Milestone</h3>
               <button
+                type="button"
                 onClick={() => setShowAddMilestoneModal(false)}
-                className="text-[#8E8D88] hover:text-[#121211]"
+                aria-label="Close create milestone dialog"
+                className="text-[#5C5A55] hover:text-[#121211] rounded p-1"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 

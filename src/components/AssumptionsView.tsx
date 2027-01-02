@@ -248,7 +248,8 @@ export const AssumptionsView: React.FC = () => {
                         onChange={e =>
                           updateAssumption(a.id, { status: e.target.value as AssumptionStatus })
                         }
-                        className="rounded border border-[#E6E6E3] bg-white px-2 py-1 text-xs font-medium text-[#121211] outline-none"
+                        aria-label={`Status for assumption: ${a.statement}`}
+                        className="rounded border border-[#E6E6E3] bg-white px-2 py-1 text-xs font-medium text-[#121211]"
                       >
                         <option value="untested">Untested</option>
                         <option value="testing">Testing</option>
@@ -258,11 +259,13 @@ export const AssumptionsView: React.FC = () => {
                       </select>
 
                       <button
+                        type="button"
                         onClick={() => deleteAssumption(a.id)}
-                        className="p-1 text-[#8E8D88] hover:text-red-600 rounded transition-colors"
+                        className="p-1 text-[#5C5A55] hover:text-red-700 rounded transition-colors"
                         title="Delete assumption"
+                        aria-label={`Delete assumption: ${a.statement}`}
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -342,17 +345,19 @@ export const AssumptionsView: React.FC = () => {
                       <span className="rounded bg-neutral-100 border border-neutral-200 px-2 py-0.5 font-mono text-[10px] uppercase font-semibold text-[#121211]">
                         {e.sourceType.replace('_', ' ')}
                       </span>
-                      <span className="font-mono text-[10px] text-[#8E8D88]">{e.dateRecorded}</span>
+                      <span className="font-mono text-[10px] text-[#5C5A55]">{e.dateRecorded}</span>
                     </div>
                     <h3 className="text-sm font-bold text-[#121211] mt-1">{e.description}</h3>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => deleteEvidence(e.id)}
-                    className="p-1 text-[#8E8D88] hover:text-red-600 rounded transition-colors"
+                    className="p-1 text-[#5C5A55] hover:text-red-700 rounded transition-colors"
                     title="Delete evidence"
+                    aria-label={`Delete evidence: ${e.description}`}
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
 
@@ -394,10 +399,12 @@ export const AssumptionsView: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#E6E6E3] pb-3">
               <h3 className="text-sm font-bold text-[#121211]">Catalog Critical Assumption</h3>
               <button
+                type="button"
                 onClick={() => setShowAddAssumptionModal(false)}
-                className="text-[#8E8D88] hover:text-[#121211]"
+                aria-label="Close catalog assumption dialog"
+                className="text-[#5C5A55] hover:text-[#121211] rounded p-1"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -484,10 +491,12 @@ export const AssumptionsView: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#E6E6E3] pb-3">
               <h3 className="text-sm font-bold text-[#121211]">Document Real Evidence</h3>
               <button
+                type="button"
                 onClick={() => setShowAddEvidenceModal(false)}
-                className="text-[#8E8D88] hover:text-[#121211]"
+                aria-label="Close document evidence dialog"
+                className="text-[#5C5A55] hover:text-[#121211] rounded p-1"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 

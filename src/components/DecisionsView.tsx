@@ -142,7 +142,7 @@ export const DecisionsView: React.FC = () => {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     {statusBadge(d.status)}
-                    <span className="font-mono text-[10px] text-[#8E8D88]">
+                    <span className="font-mono text-[10px] text-[#5C5A55]">
                       {new Date(d.createdAt).toLocaleDateString()}
                     </span>
                   </div>
@@ -184,21 +184,25 @@ export const DecisionsView: React.FC = () => {
 
                   {d.status !== 'superseded' && (
                     <button
+                      type="button"
                       onClick={() => updateDecisionStatus(d.id, 'superseded')}
-                      className="rounded border border-[#E6E6E3] text-[#8E8D88] hover:text-[#121211] p-1 text-xs"
+                      className="rounded border border-[#E6E6E3] text-[#5C5A55] hover:text-[#121211] p-1 text-xs"
                       title="Mark as Superseded by newer decision"
+                      aria-label={`Mark decision "${d.statement}" as superseded`}
                     >
-                      <Archive className="h-3.5 w-3.5" />
+                      <Archive className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   )}
 
                   {d.history && d.history.length > 0 && (
                     <button
+                      type="button"
                       onClick={() => setSelectedHistoryDecision(d)}
-                      className="rounded border border-[#E6E6E3] text-[#8E8D88] hover:text-[#121211] p-1 text-xs"
+                      className="rounded border border-[#E6E6E3] text-[#5C5A55] hover:text-[#121211] p-1 text-xs"
                       title="View revision audit history"
+                      aria-label={`View revision history for decision "${d.statement}"`}
                     >
-                      <History className="h-3.5 w-3.5" />
+                      <History className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   )}
                 </div>
@@ -229,10 +233,12 @@ export const DecisionsView: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#E6E6E3] pb-3">
               <h3 className="text-sm font-bold text-[#121211]">Record Explicit Decision</h3>
               <button
+                type="button"
                 onClick={() => setShowAddModal(false)}
-                className="text-[#8E8D88] hover:text-[#121211]"
+                aria-label="Close record decision dialog"
+                className="text-[#5C5A55] hover:text-[#121211] rounded p-1"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -305,10 +311,12 @@ export const DecisionsView: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#E6E6E3] pb-3">
               <h3 className="text-sm font-bold text-[#121211]">Decision Audit Trail</h3>
               <button
+                type="button"
                 onClick={() => setSelectedHistoryDecision(null)}
-                className="text-[#8E8D88] hover:text-[#121211]"
+                aria-label="Close decision audit trail dialog"
+                className="text-[#5C5A55] hover:text-[#121211] rounded p-1"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 

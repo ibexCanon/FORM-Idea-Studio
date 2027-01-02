@@ -198,7 +198,7 @@ export const OverviewView: React.FC = () => {
               </div>
             ))}
             {confirmedDecisions.length === 0 && (
-              <span className="text-[#8E8D88] text-[11px] italic">None confirmed yet</span>
+              <span className="text-[#5C5A55] text-[11px] italic">None confirmed yet</span>
             )}
           </div>
         </div>
@@ -207,7 +207,7 @@ export const OverviewView: React.FC = () => {
         <div className="rounded-xl border border-[#E6E6E3] bg-white p-4 shadow-2xs">
           <div className="flex items-center justify-between pb-2 border-b border-[#F0F0EE]">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[#121211]">
-              <AlertCircle className="h-4 w-4 text-amber-600" />
+              <AlertCircle className="h-4 w-4 text-amber-700" aria-hidden="true" />
               <span>Assumptions</span>
             </div>
             <span className="font-mono text-xs font-bold text-[#121211]">
@@ -221,7 +221,7 @@ export const OverviewView: React.FC = () => {
               </div>
             ))}
             {assumptions.length === 0 && (
-              <span className="text-[#8E8D88] text-[11px] italic">No assumptions logged</span>
+              <span className="text-[#5C5A55] text-[11px] italic">No assumptions logged</span>
             )}
           </div>
         </div>
@@ -230,7 +230,7 @@ export const OverviewView: React.FC = () => {
         <div className="rounded-xl border border-[#E6E6E3] bg-white p-4 shadow-2xs">
           <div className="flex items-center justify-between pb-2 border-b border-[#F0F0EE]">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[#121211]">
-              <Compass className="h-4 w-4 text-purple-600" />
+              <Compass className="h-4 w-4 text-purple-700" aria-hidden="true" />
               <span>Milestones</span>
             </div>
             <span className="font-mono text-xs font-bold text-[#121211]">
@@ -244,7 +244,7 @@ export const OverviewView: React.FC = () => {
               </div>
             ))}
             {milestones.length === 0 && (
-              <span className="text-[#8E8D88] text-[11px] italic">No milestones defined</span>
+              <span className="text-[#5C5A55] text-[11px] italic">No milestones defined</span>
             )}
           </div>
         </div>

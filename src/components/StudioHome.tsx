@@ -76,8 +76,8 @@ export const StudioHome: React.FC<StudioHomeProps> = ({
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B6964]">
             STUDIO WORKSPACE
           </span>
-          <span className="text-[#8E8D88]">•</span>
-          <span className="font-mono text-[10px] text-[#8E8D88]">
+          <span className="text-[#6B6964]" aria-hidden="true">•</span>
+          <span className="font-mono text-[10px] text-[#5C5A55]">
             {user ? `Logged in as ${user.name}` : 'Studio Session'}
           </span>
         </div>
@@ -97,8 +97,8 @@ export const StudioHome: React.FC<StudioHomeProps> = ({
               <span className="rounded bg-[#121211] text-white px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider">
                 Stage {stageInfo.number}: {stageInfo.name}
               </span>
-              <span className="text-xs text-[#8E8D88]">•</span>
-              <span className="text-xs text-[#6B6964] italic">{stageInfo.tagline}</span>
+              <span className="text-xs text-[#6B6964]" aria-hidden="true">•</span>
+              <span className="text-xs text-[#5C5A55] italic">{stageInfo.tagline}</span>
             </div>
             <h2 className="text-2xl font-bold tracking-tight text-[#121211]">
               {currentProject.title}
@@ -150,55 +150,58 @@ export const StudioHome: React.FC<StudioHomeProps> = ({
 
         {/* Quick Diagnostic Indicators */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#F0F0EE]">
-          <div
+          <button
+            type="button"
             onClick={() => onNavigateTab('decisions')}
-            className="group cursor-pointer rounded-lg bg-[#FAF9F6] p-4 border border-[#E6E6E3] hover:border-[#D8D8D4] transition-colors"
+            className="group text-left cursor-pointer rounded-lg bg-[#FAF9F6] p-4 border border-[#E6E6E3] hover:border-[#D8D8D4] transition-colors"
           >
-            <div className="flex items-center justify-between text-xs text-[#6B6964]">
+            <div className="flex items-center justify-between text-xs text-[#5C5A55]">
               <span className="flex items-center gap-1.5 font-medium">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
                 Confirmed Decisions
               </span>
               <span className="font-mono font-bold text-[#121211]">{confirmedDecisions.length}</span>
             </div>
-            <p className="mt-2 text-[11px] text-[#6B6964] line-clamp-1">
+            <p className="mt-2 text-[11px] text-[#5C5A55] line-clamp-1">
               {confirmedDecisions[0]?.statement || 'Explore decisions in dialogue'}
             </p>
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
             onClick={() => onNavigateTab('assumptions')}
-            className="group cursor-pointer rounded-lg bg-[#FAF9F6] p-4 border border-[#E6E6E3] hover:border-[#D8D8D4] transition-colors"
+            className="group text-left cursor-pointer rounded-lg bg-[#FAF9F6] p-4 border border-[#E6E6E3] hover:border-[#D8D8D4] transition-colors"
           >
-            <div className="flex items-center justify-between text-xs text-[#6B6964]">
+            <div className="flex items-center justify-between text-xs text-[#5C5A55]">
               <span className="flex items-center gap-1.5 font-medium">
-                <BarChart3 className="h-3.5 w-3.5 text-amber-600" />
+                <BarChart3 className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
                 Active Assumptions
               </span>
               <span className="font-mono font-bold text-[#121211]">{assumptions.length}</span>
             </div>
-            <p className="mt-2 text-[11px] text-[#6B6964] line-clamp-1">
+            <p className="mt-2 text-[11px] text-[#5C5A55] line-clamp-1">
               {assumptions[0]?.statement || 'None logged yet'}
             </p>
-          </div>
+          </button>
 
-          <div
+          <button
+            type="button"
             onClick={() => onNavigateTab('readiness')}
-            className="group cursor-pointer rounded-lg bg-[#FAF9F6] p-4 border border-[#E6E6E3] hover:border-[#D8D8D4] transition-colors"
+            className="group text-left cursor-pointer rounded-lg bg-[#FAF9F6] p-4 border border-[#E6E6E3] hover:border-[#D8D8D4] transition-colors"
           >
-            <div className="flex items-center justify-between text-xs text-[#6B6964]">
+            <div className="flex items-center justify-between text-xs text-[#5C5A55]">
               <span className="flex items-center gap-1.5 font-medium">
-                <Sparkles className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
                 Readiness Score
               </span>
               <span className="font-mono font-bold text-[#1D4ED8]">
                 {readiness ? `${readiness.overallScore}/100` : '--'}
               </span>
             </div>
-            <p className="mt-2 text-[11px] text-[#6B6964] line-clamp-1">
+            <p className="mt-2 text-[11px] text-[#5C5A55] line-clamp-1">
               {readiness?.summaryRationale || 'Calculated from 10 dimensions'}
             </p>
-          </div>
+          </button>
         </div>
       </div>
     </div>

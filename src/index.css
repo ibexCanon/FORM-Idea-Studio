@@ -7,7 +7,7 @@
     --bg-page: #FBFBFA;
     --bg-surface: #FFFFFF;
     --text-primary: #121211;
-    --text-secondary: #6B6964;
+    --text-secondary: #5C5A55;
     --border-subtle: #E6E6E3;
     --accent-blue: #1D4ED8;
   }
@@ -18,8 +18,23 @@
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    selection-background-color: #1D4ED8;
-    selection-color: #FFFFFF;
+  }
+
+  ::selection {
+    background-color: #1D4ED8;
+    color: #FFFFFF;
+  }
+
+  /* Clear, high-contrast keyboard focus indicator for WCAG AA navigation */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 2px;
   }
 
   code, pre, .font-mono {

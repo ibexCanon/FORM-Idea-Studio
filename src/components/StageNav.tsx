@@ -26,15 +26,17 @@ export const StageNav: React.FC<StageNavProps> = ({ currentStage, onSelectStage 
             return (
               <React.Fragment key={s.id}>
                 <button
+                  type="button"
                   onClick={() => onSelectStage(s.id)}
-                  className={`group flex shrink-0 items-center gap-2 rounded-md px-3 py-1.5 transition-all text-left focus:outline-none ${
+                  className={`group flex shrink-0 items-center gap-2 rounded-md px-3 py-1.5 transition-all text-left ${
                     isCurrent
                       ? 'bg-[#121211] text-white shadow-xs'
                       : isPast
                       ? 'text-[#121211] hover:bg-[#F6F6F4]'
-                      : 'text-[#8E8D88] hover:text-[#121211] hover:bg-[#F6F6F4]'
+                      : 'text-[#5C5A55] hover:text-[#121211] hover:bg-[#F6F6F4]'
                   }`}
                   aria-current={isCurrent ? 'step' : undefined}
+                  aria-label={`Stage ${s.number}: ${s.name}${isLocked ? ' (subscription required)' : ''}`}
                 >
                   <span
                     className={`flex h-5 w-5 items-center justify-center rounded text-[10px] font-mono font-semibold transition-colors ${
@@ -42,13 +44,13 @@ export const StageNav: React.FC<StageNavProps> = ({ currentStage, onSelectStage 
                         ? 'bg-[#1D4ED8] text-white'
                         : isPast
                         ? 'bg-[#E6E6E3] text-[#121211]'
-                        : 'border border-[#E6E6E3] text-[#8E8D88]'
+                        : 'border border-[#D8D8D4] text-[#5C5A55]'
                     }`}
                   >
                     {isLocked ? (
-                      <Lock className="h-3 w-3" />
+                      <Lock className="h-3 w-3" aria-hidden="true" />
                     ) : isPast ? (
-                      <Check className="h-3 w-3 stroke-[2.5]" />
+                      <Check className="h-3 w-3 stroke-[2.5]" aria-hidden="true" />
                     ) : (
                       s.number
                     )}
@@ -59,7 +61,7 @@ export const StageNav: React.FC<StageNavProps> = ({ currentStage, onSelectStage 
                 </button>
 
                 {idx < STAGES.length - 1 && (
-                  <div className="mx-1.5 flex shrink-0 items-center text-[#D8D8D4]">
+                  <div className="mx-1.5 flex shrink-0 items-center text-[#A9A8A4]" aria-hidden="true">
                     <ArrowRight className="h-3 w-3" />
                   </div>
                 )}
@@ -76,10 +78,10 @@ export const StageNav: React.FC<StageNavProps> = ({ currentStage, onSelectStage 
             <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8]">
               Stage {currentStageInfo.number}: {currentStageInfo.name}
             </span>
-            <span className="text-[#8E8D88]">•</span>
-            <span className="text-[#6B6964] italic">{currentStageInfo.tagline}</span>
+            <span className="text-[#6B6964]" aria-hidden="true">•</span>
+            <span className="text-[#5C5A55] italic">{currentStageInfo.tagline}</span>
           </div>
-          <div className="text-[11px] text-[#6B6964] max-w-xl truncate">
+          <div className="text-[11px] text-[#5C5A55] max-w-xl truncate">
             <strong className="text-[#121211] font-medium">Objective:</strong> {currentStageInfo.objective}
           </div>
         </div>

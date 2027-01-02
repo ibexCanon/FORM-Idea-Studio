@@ -346,20 +346,21 @@ export const GuideModuleView: React.FC<GuideModuleViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#121211] mb-1.5">
+              <label htmlFor={`guide-exercise-${module.interactiveExercise.id}`} className="block text-xs font-semibold text-[#121211] mb-1.5">
                 {module.interactiveExercise.promptLabel}
               </label>
               <textarea
+                id={`guide-exercise-${module.interactiveExercise.id}`}
                 rows={7}
                 value={exerciseText}
                 onChange={e => setExerciseText(e.target.value)}
                 placeholder={module.interactiveExercise.placeholder}
-                className="w-full rounded-xl border border-[#D8D8D4] p-3 text-xs text-[#121211] focus:border-[#121211] focus:ring-1 focus:ring-[#121211] outline-none font-mono leading-relaxed"
+                className="w-full rounded-xl border border-[#D8D8D4] p-3 text-xs text-[#121211] placeholder:text-[#6B6964] focus:border-[#121211] focus:ring-1 focus:ring-[#121211] font-mono leading-relaxed"
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <span className="text-[11px] text-[#8E8D88]">
+              <span className="text-[11px] text-[#5C5A55]">
                 Notes are preserved in your private guide storage.
               </span>
 

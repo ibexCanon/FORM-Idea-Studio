@@ -17,6 +17,7 @@ import { ConversationMessage, DevelopmentStage } from '../types/index.ts';
 import { useProject } from '../context/ProjectContext.tsx';
 import { useSubscription } from '../context/SubscriptionContext.tsx';
 import { getStageInfo } from '../lib/stages.ts';
+import { AUTO_RENEWAL_NOTICE } from '../lib/legal.ts';
 
 interface ConversationViewProps {
   onTransitionStage?: (stage: DevelopmentStage) => void;
@@ -83,12 +84,12 @@ export const ConversationView: React.FC<ConversationViewProps> = ({ onTransition
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#6B6964]">
                   {isUser ? 'You' : 'Form Studio AI'}
                 </span>
-                <span className="text-[10px] text-[#A9A8A4]">•</span>
-                <span className="rounded bg-[#F0F0EE] px-1.5 py-0.2 font-mono text-[9px] uppercase text-[#6B6964]">
+                <span className="text-[10px] text-[#6B6964]" aria-hidden="true">•</span>
+                <span className="rounded bg-[#F0F0EE] px-1.5 py-0.2 font-mono text-[9px] uppercase text-[#5C5A55]">
                   {msgStage.name}
                 </span>
-                <span className="text-[10px] text-[#A9A8A4]">•</span>
-                <span className="text-[10px] text-[#A9A8A4]">
+                <span className="text-[10px] text-[#6B6964]" aria-hidden="true">•</span>
+                <span className="text-[10px] text-[#5C5A55]">
                   {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
@@ -233,8 +234,8 @@ export const ConversationView: React.FC<ConversationViewProps> = ({ onTransition
               <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#6B6964]">
                 Form Studio AI
               </span>
-              <span className="text-[10px] text-[#A9A8A4]">•</span>
-              <span className="text-[10px] text-[#A9A8A4]">Analyzing against methodology...</span>
+              <span className="text-[10px] text-[#6B6964]" aria-hidden="true">•</span>
+              <span className="text-[10px] text-[#5C5A55]">Analyzing against methodology...</span>
             </div>
             <div className="rounded-2xl rounded-bl-xs bg-white border border-[#E6E6E3] px-5 py-3.5 shadow-2xs flex items-center gap-2">
               <RefreshCw className="h-4 w-4 animate-spin text-[#1D4ED8]" />
@@ -254,28 +255,37 @@ export const ConversationView: React.FC<ConversationViewProps> = ({ onTransition
           <div className="rounded-xl border border-[#121211]/20 bg-white p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">
-                <Lock className="h-3.5 w-3.5" />
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Idea Stress-Test Loop</span>
               </div>
               <h4 className="text-sm font-bold text-[#121211]">
                 Unlock the Examine Stage &amp; Reality Check Voice
               </h4>
-              <p className="text-xs text-[#6B6964] max-w-lg leading-relaxed">
+              <p className="text-xs text-[#5C5A55] max-w-lg leading-relaxed">
                 Subscribe monthly for full access to interactive stress-testing, constructive assumption challenges, and the Reality Check voice inside FORM.
               </p>
+              <p className="text-[11px] font-medium text-[#525650]">
+                {AUTO_RENEWAL_NOTICE}
+              </p>
             </div>
-            <a
-              href={paymentLink}
-              target="_self"
-              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#121211] bg-[#d9fa75] hover:bg-[#e4ff9c] text-[#121211] px-4 py-2.5 text-xs font-semibold transition-colors shadow-2xs"
-            >
-              Subscribe Monthly
-            </a>
+            <div className="flex flex-col items-start sm:items-end gap-1.5 shrink-0">
+              <a
+                href={paymentLink}
+                target="_self"
+                className="inline-flex items-center justify-center rounded-lg border border-[#121211] bg-[#d9fa75] hover:bg-[#e4ff9c] text-[#121211] px-4 py-2.5 text-xs font-semibold transition-colors shadow-2xs"
+              >
+                Subscribe Monthly
+              </a>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="relative">
             <div className="overflow-hidden rounded-xl border border-[#D8D8D4] bg-white shadow-xs focus-within:border-[#121211] focus-within:ring-1 focus-within:ring-[#121211] transition-all">
+              <label htmlFor="conversation-composer" className="sr-only">
+                Message for {currentStageInfo.name} stage
+              </label>
               <textarea
+                id="conversation-composer"
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => {
@@ -286,7 +296,7 @@ export const ConversationView: React.FC<ConversationViewProps> = ({ onTransition
                 }}
                 placeholder={`Respond to the question or share thoughts on ${currentStageInfo.name}... (Enter to send, Shift+Enter for new line)`}
                 rows={3}
-                className="w-full resize-none border-0 bg-transparent p-3.5 text-sm text-[#121211] placeholder:text-[#8E8D88] focus:outline-none"
+                className="w-full resize-none border-0 bg-transparent p-3.5 text-sm text-[#121211] placeholder:text-[#6B6964]"
                 disabled={sendingMessage}
               />
 

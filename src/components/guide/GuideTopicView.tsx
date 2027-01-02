@@ -68,7 +68,7 @@ export const GuideTopicView: React.FC<GuideTopicViewProps> = ({
 
       {/* Topic Title */}
       <div className="space-y-2">
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#8E8D88]">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-[#5C5A55]">
           Cross-Stage Reference • {topic.category.toUpperCase()}
         </span>
         <h1 className="text-3xl font-bold tracking-tight text-[#121211]">

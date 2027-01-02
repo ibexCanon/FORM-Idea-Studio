@@ -75,8 +75,8 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
                     <span className="rounded bg-[#121211] text-white px-2 py-0.5 font-mono text-[9px] font-bold uppercase">
                       Stage {stageInfo.number}: {stageInfo.name}
                     </span>
-                    <span className="flex items-center gap-1 font-mono text-[10px] text-[#8E8D88]">
-                      <Calendar className="h-3 w-3" />
+                    <span className="flex items-center gap-1 font-mono text-[10px] text-[#5C5A55]">
+                      <Calendar className="h-3 w-3" aria-hidden="true" />
                       <span>{new Date(p.updatedAt).toLocaleDateString()}</span>
                     </span>
                   </div>

@@ -40,6 +40,15 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose }) => 
     }
   }, [isOpen, currentProject]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen || !currentProject) return null;
 
   const handleDownload = () => {
@@ -87,51 +96,64 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="export-modal-title"
+      onClick={e => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="flex h-[85vh] w-full max-w-4xl flex-col rounded-2xl border border-[#E6E6E3] bg-white shadow-2xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#E6E6E3] px-6 py-4 bg-[#FAF9F6]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B6964]">
-                Export & Dossier
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#5C5A55]">
+                Export &amp; Dossier
               </span>
             </div>
-            <h3 className="text-base font-bold text-[#121211] mt-0.5">
+            <h2 id="export-modal-title" className="text-base font-bold text-[#121211] mt-0.5">
               Project Development Dossier — {currentProject.title}
-            </h3>
+            </h2>
           </div>
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={handleCopy}
               className="inline-flex items-center gap-1.5 rounded-md border border-[#E6E6E3] bg-white hover:bg-[#F6F6F4] px-3 py-1.5 text-xs font-medium text-[#121211] transition-colors"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
               <span>{copied ? 'Copied' : 'Copy Markdown'}</span>
             </button>
 
             <button
+              type="button"
               onClick={handlePrint}
               className="inline-flex items-center gap-1.5 rounded-md border border-[#E6E6E3] bg-white hover:bg-[#F6F6F4] px-3 py-1.5 text-xs font-medium text-[#121211] transition-colors"
             >
-              <Printer className="h-3.5 w-3.5 text-[#6B6964]" />
+              <Printer className="h-3.5 w-3.5 text-[#5C5A55]" aria-hidden="true" />
               <span>Print</span>
             </button>
 
             <button
+              type="button"
               onClick={handleDownload}
               className="inline-flex items-center gap-1.5 rounded-md bg-[#121211] hover:bg-neutral-800 text-white px-3.5 py-1.5 text-xs font-semibold shadow-xs transition-colors"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Download .md</span>
             </button>
 
             <button
+              type="button"
               onClick={onClose}
-              className="ml-2 rounded-md p-1.5 text-[#8E8D88] hover:text-[#121211] hover:bg-[#F0F0EE]"
+              aria-label="Close export modal"
+              className="ml-2 rounded-md p-1.5 text-[#5C5A55] hover:text-[#121211] hover:bg-[#F0F0EE]"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>

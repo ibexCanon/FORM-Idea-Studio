@@ -18,11 +18,15 @@ import { ExportModal } from './components/ExportModal.tsx';
 import { FormGuide } from './components/guide/FormGuide.tsx';
 import { SubscribedBanner } from './components/SubscribedBanner.tsx';
 import { SubscriptionProvider } from './context/SubscriptionContext.tsx';
+import { LegalProvider, useLegal } from './context/LegalContext.tsx';
+import { LegalPage, LegalModal } from './components/LegalPage.tsx';
+import { SiteFooter } from './components/SiteFooter.tsx';
 import { Compass, RefreshCw } from 'lucide-react';
 
 function StudioApp() {
   const { user, loading: authLoading } = useAuth();
   const { currentProject, selectProject, updateProjectStage } = useProject();
+  const { activeLegalDoc, modalLegalDoc, openLegalPage, closeLegalPage, openLegalModal, closeLegalModal } = useLegal();
 
   // Navigation & View state
   const [viewMode, setViewMode] = useState<'landing' | 'studio'>('landing');
@@ -65,6 +69,28 @@ function StudioApp() {
     );
   }
 
+  // Full-page legal routes (/privacy, /terms, /cookies, /refund)
+  if (activeLegalDoc) {
+    return (
+      <div className="min-h-screen bg-[#f7f7f4] text-[#171817] flex flex-col font-sans">
+        <SubscribedBanner />
+        <div className="flex-1">
+          <LegalPage
+            docId={activeLegalDoc}
+            onSelectDoc={openLegalPage}
+            onBack={closeLegalPage}
+          />
+        </div>
+        <SiteFooter variant="landing" />
+        <LegalModal
+          docId={modalLegalDoc}
+          onSelectDoc={openLegalModal}
+          onClose={closeLegalModal}
+        />
+      </div>
+    );
+  }
+
   // Show Landing Page if selected and user has not launched studio
   if (viewMode === 'landing' && !user) {
     return (
@@ -80,6 +106,7 @@ function StudioApp() {
           }}
           onOpenAuth={() => setAuthModalOpen(true)}
         />
+        <SiteFooter variant="landing" />
         <AuthModal
           isOpen={authModalOpen}
           onClose={() => setAuthModalOpen(false)}
@@ -87,6 +114,11 @@ function StudioApp() {
             setViewMode('studio');
             setInWorkspace(true);
           }}
+        />
+        <LegalModal
+          docId={modalLegalDoc}
+          onSelectDoc={openLegalModal}
+          onClose={closeLegalModal}
         />
       </>
     );
@@ -233,18 +265,28 @@ function StudioApp() {
         isOpen={exportModalOpen}
         onClose={() => setExportModalOpen(false)}
       />
+
+      <LegalModal
+        docId={modalLegalDoc}
+        onSelectDoc={openLegalModal}
+        onClose={closeLegalModal}
+      />
+
+      <SiteFooter variant={viewMode === 'landing' ? 'landing' : 'studio'} />
     </div>
   );
 }
 
 export default function App() {
   return (
-    <SubscriptionProvider>
-      <AuthProvider>
-        <ProjectProvider>
-          <StudioApp />
-        </ProjectProvider>
-      </AuthProvider>
-    </SubscriptionProvider>
+    <LegalProvider>
+      <SubscriptionProvider>
+        <AuthProvider>
+          <ProjectProvider>
+            <StudioApp />
+          </ProjectProvider>
+        </AuthProvider>
+      </SubscriptionProvider>
+    </LegalProvider>
   );
 }

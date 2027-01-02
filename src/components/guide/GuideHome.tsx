@@ -84,20 +84,26 @@ export const GuideHome: React.FC<GuideHomeProps> = ({
         {/* Live Search Bar */}
         <div className="mt-6 max-w-xl relative">
           <div className="relative flex items-center">
-            <Search className="absolute left-3.5 h-4 w-4 text-[#8E8D88]" />
+            <label htmlFor="guide-search-input" className="sr-only">
+              Search the Form Guide
+            </label>
+            <Search className="absolute left-3.5 h-4 w-4 text-[#5C5A55]" aria-hidden="true" />
             <input
+              id="guide-search-input"
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search concepts, stages, pitfalls, or exercises (e.g. assumptions, scope, roadmap)..."
-              className="w-full rounded-xl border border-[#D8D8D4] bg-white py-2.5 pl-10 pr-9 text-xs text-[#121211] placeholder:text-[#8E8D88] focus:border-[#121211] focus:ring-1 focus:ring-[#121211] outline-none shadow-2xs transition-all"
+              className="w-full rounded-xl border border-[#D8D8D4] bg-white py-2.5 pl-10 pr-9 text-xs text-[#121211] placeholder:text-[#6B6964] focus:border-[#121211] focus:ring-1 focus:ring-[#121211] shadow-2xs transition-all"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 text-[#8E8D88] hover:text-[#121211]"
+                aria-label="Clear guide search"
+                className="absolute right-3 text-[#5C5A55] hover:text-[#121211] rounded"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -238,16 +244,17 @@ export const GuideHome: React.FC<GuideHomeProps> = ({
             const isCurrentProjectStage = currentProject?.currentStage === m.stage;
 
             return (
-              <div
+              <button
+                type="button"
                 key={m.id}
                 onClick={() => onSelectModule(m.id)}
-                className={`group cursor-pointer rounded-xl border p-5 shadow-2xs transition-all flex flex-col justify-between ${
+                className={`group text-left cursor-pointer rounded-xl border p-5 shadow-2xs transition-all flex flex-col justify-between ${
                   isCurrentProjectStage
                     ? 'border-[#1D4ED8] bg-white ring-1 ring-[#1D4ED8]'
                     : 'border-[#E6E6E3] bg-white hover:border-[#D8D8D4] hover:shadow-xs'
                 }`}
               >
-                <div className="space-y-2">
+                <div className="space-y-2 w-full">
                   <div className="flex items-center justify-between">
                     <span className="rounded bg-[#121211] text-white px-2 py-0.5 font-mono text-[9px] font-bold uppercase">
                       Stage {m.number}
@@ -260,7 +267,7 @@ export const GuideHome: React.FC<GuideHomeProps> = ({
                         </span>
                       )}
                       {isCompleted && (
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                        <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-label="Completed" />
                       )}
                     </div>
                   </div>
@@ -268,24 +275,24 @@ export const GuideHome: React.FC<GuideHomeProps> = ({
                   <h3 className="text-base font-bold text-[#121211] group-hover:text-[#1D4ED8] transition-colors">
                     {m.title}
                   </h3>
-                  <div className="font-mono text-[10px] text-[#6B6964] italic">
-                    "{m.tagline}"
+                  <div className="font-mono text-[10px] text-[#5C5A55] italic">
+                    &ldquo;{m.tagline}&rdquo;
                   </div>
                   <p className="text-xs text-[#4A4844] line-clamp-3 leading-relaxed">
                     {m.purpose}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[#F0F0EE] flex items-center justify-between text-xs font-semibold text-[#121211]">
-                  <span className="text-[11px] text-[#6B6964] font-normal">
+                <div className="mt-5 pt-3 border-t border-[#F0F0EE] flex w-full items-center justify-between text-xs font-semibold text-[#121211]">
+                  <span className="text-[11px] text-[#5C5A55] font-normal">
                     {m.interactiveExercise.checklist.length} checklist points
                   </span>
                   <div className="flex items-center gap-1 text-[#1D4ED8] group-hover:translate-x-0.5 transition-transform">
                     <span>Explore Stage {m.number}</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
+                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </div>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -312,38 +319,39 @@ export const GuideHome: React.FC<GuideHomeProps> = ({
             const isCompleted = progress.completedTopics.includes(topic.id);
 
             return (
-              <div
+              <button
+                type="button"
                 key={topic.id}
                 onClick={() => onSelectTopic(topic.id)}
-                className="group cursor-pointer rounded-xl border border-[#E6E6E3] bg-white p-5 shadow-2xs hover:border-[#D8D8D4] hover:shadow-xs transition-all flex flex-col justify-between"
+                className="group text-left cursor-pointer rounded-xl border border-[#E6E6E3] bg-white p-5 shadow-2xs hover:border-[#D8D8D4] hover:shadow-xs transition-all flex flex-col justify-between"
               >
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 w-full">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-[#8E8D88]">
+                    <span className="font-mono text-[9px] uppercase tracking-wider text-[#5C5A55]">
                       {topic.category.toUpperCase()}
                     </span>
                     {isCompleted && (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" aria-label="Read" />
                     )}
                   </div>
                   <h3 className="text-sm font-bold text-[#121211] group-hover:text-[#1D4ED8] transition-colors">
                     {topic.title}
                   </h3>
-                  <p className="text-xs text-[#6B6964] leading-relaxed line-clamp-2">
+                  <p className="text-xs text-[#5C5A55] leading-relaxed line-clamp-2">
                     {topic.summary}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-2.5 border-t border-[#F0F0EE] flex items-center justify-between text-xs text-[#1D4ED8]">
-                  <span className="font-mono text-[10px] text-[#6B6964]">
+                <div className="mt-4 pt-2.5 border-t border-[#F0F0EE] flex w-full items-center justify-between text-xs text-[#1D4ED8]">
+                  <span className="font-mono text-[10px] text-[#5C5A55]">
                     {topic.keyTakeaways.length} Key Takeaways
                   </span>
                   <div className="flex items-center gap-1 font-semibold group-hover:translate-x-0.5 transition-transform">
                     <span>Read Topic</span>
-                    <ChevronRight className="h-3 w-3" />
+                    <ChevronRight className="h-3 w-3" aria-hidden="true" />
                   </div>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>

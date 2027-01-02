@@ -15,6 +15,7 @@ import {
 import { useAuth } from '../context/AuthContext.tsx';
 import { useProject } from '../context/ProjectContext.tsx';
 import { useSubscription } from '../context/SubscriptionContext.tsx';
+import { AUTO_RENEWAL_NOTICE } from '../lib/legal.ts';
 
 interface NavigationProps {
   currentTab: 'studio' | 'projects' | 'guide' | 'settings';
@@ -43,12 +44,12 @@ export const Navigation: React.FC<NavigationProps> = ({
         <div className="flex items-center gap-6">
           <button
             onClick={() => setCurrentTab('studio')}
-            className="flex items-center gap-2.5 text-left focus:outline-none group"
+            className="flex items-center gap-2.5 text-left group rounded"
             aria-label="Form Studio Home"
           >
             {/* Minimalist Geometric Orbital Icon */}
             <div className="relative flex h-7 w-7 items-center justify-center rounded border border-[#121211] bg-[#121211] text-[#FBFBFA] transition-transform group-hover:scale-105">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="8" strokeOpacity="0.4" />
                 <circle cx="12" cy="12" r="3" fill="currentColor" />
                 <path d="M12 2v3M12 19v3M2 12h3M19 12h3" strokeOpacity="0.6" />
@@ -57,7 +58,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             <span className="font-mono text-base font-bold tracking-tight text-[#121211]">
               FORM
             </span>
-            <span className="hidden text-[11px] font-mono uppercase tracking-widest text-[#6B6964] sm:inline-block border-l border-[#E6E6E3] pl-2.5">
+            <span className="hidden text-[11px] font-mono uppercase tracking-widest text-[#5C5A55] sm:inline-block border-l border-[#E6E6E3] pl-2.5">
               Studio
             </span>
           </button>
@@ -70,13 +71,14 @@ export const Navigation: React.FC<NavigationProps> = ({
                   setProjectDropdownOpen(!projectDropdownOpen);
                   setUserDropdownOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-md border border-[#E6E6E3] bg-white px-2.5 py-1 text-xs font-medium text-[#121211] hover:bg-[#F6F6F4] hover:border-[#D8D8D4] transition-colors focus:outline-none"
+                aria-expanded={projectDropdownOpen}
+                className="flex items-center gap-2 rounded-md border border-[#E6E6E3] bg-white px-2.5 py-1 text-xs font-medium text-[#121211] hover:bg-[#F6F6F4] hover:border-[#D8D8D4] transition-colors"
                 aria-label="Select Active Project"
               >
                 <span className="max-w-[130px] sm:max-w-[190px] truncate">
                   {currentProject ? currentProject.title : 'No Project Active'}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 text-[#6B6964]" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#5C5A55]" aria-hidden="true" />
               </button>
 
               {projectDropdownOpen && (
@@ -195,6 +197,8 @@ export const Navigation: React.FC<NavigationProps> = ({
             <a
               href={paymentLink}
               target="_self"
+              title={AUTO_RENEWAL_NOTICE}
+              aria-label={`Subscribe Monthly. ${AUTO_RENEWAL_NOTICE}`}
               className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#121211] bg-[#d9fa75] hover:bg-[#e4ff9c] text-[#121211] px-3 py-1.5 text-xs font-semibold transition-colors"
             >
               <span>Subscribe Monthly</span>
@@ -206,7 +210,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               onClick={onOpenNewProject}
               className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-[#1D4ED8] hover:bg-blue-700 text-white px-3 py-1.5 text-xs font-medium shadow-sm transition-colors"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>New Idea</span>
             </button>
           )}
@@ -218,7 +222,8 @@ export const Navigation: React.FC<NavigationProps> = ({
                   setUserDropdownOpen(!userDropdownOpen);
                   setProjectDropdownOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-full border border-[#E6E6E3] bg-white p-1 pr-2.5 hover:bg-[#F6F6F4] transition-colors focus:outline-none"
+                aria-expanded={userDropdownOpen}
+                className="flex items-center gap-2 rounded-full border border-[#E6E6E3] bg-white p-1 pr-2.5 hover:bg-[#F6F6F4] transition-colors"
                 aria-label="User Account Menu"
               >
                 <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#121211] text-white text-[10px] font-mono uppercase">
@@ -227,7 +232,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <span className="hidden sm:inline text-xs font-medium text-[#121211] max-w-[100px] truncate">
                   {user.name || user.email.split('@')[0]}
                 </span>
-                <ChevronDown className="h-3 w-3 text-[#6B6964]" />
+                <ChevronDown className="h-3 w-3 text-[#5C5A55]" aria-hidden="true" />
               </button>
 
               {userDropdownOpen && (
@@ -326,14 +331,19 @@ export const Navigation: React.FC<NavigationProps> = ({
 
           <div className="pt-2 border-t border-[#E6E6E3] space-y-2">
             {!isSubscribed && (
-              <a
-                href={paymentLink}
-                target="_self"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-md border border-[#121211] bg-[#d9fa75] hover:bg-[#e4ff9c] text-[#121211] py-2 text-sm font-semibold"
-              >
-                <span>Subscribe Monthly</span>
-              </a>
+              <div className="space-y-1">
+                <a
+                  href={paymentLink}
+                  target="_self"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex w-full items-center justify-center gap-2 rounded-md border border-[#121211] bg-[#d9fa75] hover:bg-[#e4ff9c] text-[#121211] py-2 text-sm font-semibold"
+                >
+                  <span>Subscribe Monthly</span>
+                </a>
+                <p className="text-center text-[11px] text-[#5C5A55]">
+                  {AUTO_RENEWAL_NOTICE}
+                </p>
+              </div>
             )}
             <button
               onClick={() => {

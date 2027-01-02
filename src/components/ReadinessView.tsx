@@ -56,8 +56,8 @@ export const ReadinessView: React.FC = () => {
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B6964]">
                 Diagnostic Evaluation
               </span>
-              <span className="text-[#8E8D88]">•</span>
-              <span className="font-mono text-[10px] text-[#8E8D88]">
+              <span className="text-[#6B6964]" aria-hidden="true">•</span>
+              <span className="font-mono text-[10px] text-[#5C5A55]">
                 {new Date(readiness.calculatedAt).toLocaleDateString()}
               </span>
             </div>

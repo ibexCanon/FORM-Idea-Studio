@@ -121,11 +121,12 @@ export const FormGuide: React.FC<FormGuideProps> = ({
 
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => setShowResetConfirm(true)}
-              className="text-[11px] text-[#8E8D88] hover:text-[#121211] flex items-center gap-1"
+              className="text-[11px] text-[#5C5A55] hover:text-[#121211] flex items-center gap-1"
               title="Reset guide checklist progress"
             >
-              <RotateCcw className="h-3 w-3" />
+              <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>Reset Guide Progress</span>
             </button>
 

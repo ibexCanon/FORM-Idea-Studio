@@ -13,6 +13,7 @@ import {
 import { useAuth } from '../context/AuthContext.tsx';
 import { useProject } from '../context/ProjectContext.tsx';
 import { useSubscription } from '../context/SubscriptionContext.tsx';
+import { AUTO_RENEWAL_NOTICE } from '../lib/legal.ts';
 
 interface SettingsViewProps {
   onOpenExport?: () => void;
@@ -85,14 +86,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenExport }) => {
       <div className="rounded-xl border border-[#E6E6E3] bg-white p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-bold text-[#121211]">
-            <CheckCircle2 className={`h-4 w-4 ${isSubscribed ? 'text-emerald-600' : 'text-[#8E8D88]'}`} />
+            <CheckCircle2 className={`h-4 w-4 ${isSubscribed ? 'text-emerald-700' : 'text-[#5C5A55]'}`} aria-hidden="true" />
             <span>{isSubscribed ? 'Full Access Unlocked' : 'FORM Monthly Subscription'}</span>
           </div>
-          <p className="text-xs text-[#6B6964]">
+          <p className="text-xs text-[#5C5A55]">
             {isSubscribed
               ? 'You have full access to the Idea Stress-Test Loop (Examine stage and Reality Check voice).'
               : 'Unlock the Idea Stress-Test Loop, including the Examine stage and Reality Check voice.'}
           </p>
+          {!isSubscribed && (
+            <p className="text-[11px] font-medium text-[#525650]">
+              {AUTO_RENEWAL_NOTICE}
+            </p>
+          )}
         </div>
 
         {!isSubscribed && (
@@ -171,19 +177,20 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenExport }) => {
             </button>
           ) : (
             <div className="rounded-lg border border-red-300 bg-white p-4 space-y-3 max-w-md">
-              <p className="text-xs font-medium text-red-900">
+              <label htmlFor="delete-project-confirm" className="block text-xs font-medium text-red-900">
                 To confirm deletion, please type the exact project title:
                 <br />
                 <span className="font-mono font-bold text-red-950 select-all">
                   {currentProject.title}
                 </span>
-              </p>
+              </label>
               <input
+                id="delete-project-confirm"
                 type="text"
                 value={confirmInput}
                 onChange={e => setConfirmInput(e.target.value)}
                 placeholder="Type project title here..."
-                className="w-full rounded border border-red-300 p-2 text-xs outline-none focus:border-red-600"
+                className="w-full rounded border border-red-300 p-2 text-xs text-[#121211] placeholder:text-[#6B6964] focus:border-red-600"
               />
               <div className="flex items-center gap-2">
                 <button
